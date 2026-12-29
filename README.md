@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="96" alt="">
+
 # Vocabmaxxing
 
 The right word makes a better prompt. "Make the sheet *interruptible*" gets you further than "make it feel nicer", but only if you know the word.
@@ -8,13 +10,23 @@ Vocabmaxxing is a tiny Mac app that teaches you those words while you work. It s
 
 It comes with 230 words for saying exactly what you want, to AI tools and to people. They cover working with AI, design, code, clear thinking, money and everyday language. Each one has an example you can copy into a prompt. You can add your own topics and words for anything else.
 
-- **Small.** The app takes about 140 KB of disk space, with no dependencies.
+- **Small.** The app takes about 200 to 350 KB of disk space, with no dependencies.
 - **Quiet.** It uses almost no CPU while it waits.
 - **Private.** It never uses the network. Your words are plain files on your Mac.
 
 ## Install
 
-You need macOS 13 or newer and Apple's command line tools. If you don't have the tools, run `xcode-select --install` first.
+You need macOS 13 or newer, on an Apple or Intel Mac.
+
+1. [Download Vocabmaxxing.zip](https://github.com/yagyesh-bobde/vocabmaxxing/releases/latest/download/Vocabmaxxing.zip) and open it.
+2. Drag Vocabmaxxing to your Applications folder.
+3. Open it, then look for a word in your menu bar.
+
+The app is signed and checked by Apple. To update, download it again and replace the old one. Your words and settings stay.
+
+### Build it yourself
+
+You need Apple's command line tools. If you don't have them, run `xcode-select --install` first.
 
 ```sh
 git clone https://github.com/yagyesh-bobde/vocabmaxxing.git
@@ -22,7 +34,7 @@ cd vocabmaxxing
 ./scripts/install.sh
 ```
 
-This builds the app, copies it to `~/Applications` and starts it. Look for a word in your menu bar.
+This builds the app, copies it to `~/Applications` and starts it.
 
 **Update:** run `git pull`, then `./scripts/install.sh` again. Your words and settings stay.
 
@@ -108,7 +120,7 @@ Sources/Vocabmaxxing/       the app
   Design.swift          colors, fonts and shapes
 Resources/Topics/       the words that come with the app
 Tests/                  tests for VocabmaxxingCore and the included words
-scripts/                build, install and uninstall
+scripts/                build, install, uninstall and release
 ```
 
 New words and topics are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
