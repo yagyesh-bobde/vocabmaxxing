@@ -25,9 +25,11 @@ final class WordLibrary {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         store = TopicStore(folder: support.appendingPathComponent("Vocabmaxxing/Topics"))
 
-        if let starters = Bundle.main.resourceURL?.appendingPathComponent("Topics") {
+        // scripts/build.sh packs Resources/Topics into this one file.
+        if let file = Bundle.main.url(forResource: "Topics", withExtension: "plist"),
+           let starters = NSDictionary(contentsOf: file) as? [String: String] {
             let before = settings.givenStarters
-            let given = store.installStarters(from: starters, alreadyGiven: before)
+            let given = store.installStarters(starters, alreadyGiven: before)
             if given != before {
                 settings.givenStarters = given
                 settings.hiddenTopics.formUnion(given.subtracting(before).intersection(Self.startsHidden))

@@ -61,16 +61,14 @@ public struct TopicStore {
         try files.trashItem(at: url(name), resultingItemURL: nil)
     }
 
-    /// Copies starter topics the user has not been given before. A deleted starter stays deleted.
+    /// Saves starter topics (name and CSV text) the user has not been given before. A deleted starter stays deleted.
     /// Returns the names of every starter handed out so far.
-    public func installStarters(from source: URL, alreadyGiven: Set<String>) -> Set<String> {
+    public func installStarters(_ starters: [String: String], alreadyGiven: Set<String>) -> Set<String> {
         var given = alreadyGiven
         try? files.createDirectory(at: folder, withIntermediateDirectories: true)
-        for file in Self.csvFiles(in: source) {
-            let name = file.deletingPathExtension().lastPathComponent
-            guard !given.contains(name) else { continue }
+        for (name, csv) in starters where !given.contains(name) {
             if !files.fileExists(atPath: url(name).path) {
-                guard (try? files.copyItem(at: file, to: url(name))) != nil else { continue }
+                guard (try? csv.write(to: url(name), atomically: true, encoding: .utf8)) != nil else { continue }
             }
             given.insert(name)
         }

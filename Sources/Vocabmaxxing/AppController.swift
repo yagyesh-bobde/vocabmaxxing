@@ -8,8 +8,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     private lazy var statusItem = StatusItem(app: self)
     private lazy var editor = EditorWindowController(library: library) { [weak self] in self?.wordsChanged() }
     private let island = Island()
-    private let pop = Bundle.main.url(forResource: "Pop", withExtension: "wav")
-        .flatMap { NSSound(contentsOf: $0, byReference: false) }
+    private let pop = Pop.makeSound()
     private var timer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {

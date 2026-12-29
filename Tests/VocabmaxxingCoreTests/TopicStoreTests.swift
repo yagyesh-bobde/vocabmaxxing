@@ -36,17 +36,15 @@ final class TopicStoreTests: XCTestCase {
     }
 
     func testStartersNeverOverwriteOrComeBack() throws {
-        let source = TopicStore(folder: root.appendingPathComponent("Starters"))
-        try source.save(Topic(name: "One", words: [Word(term: "starter")]))
-        try source.save(Topic(name: "Two", words: [Word(term: "starter")]))
+        let starters = ["One": "word\nstarter\n", "Two": "word\nstarter\n"]
         try store.save(Topic(name: "One", words: [Word(term: "mine")]))
 
-        let given = store.installStarters(from: source.folder, alreadyGiven: [])
+        let given = store.installStarters(starters, alreadyGiven: [])
         XCTAssertEqual(given, ["One", "Two"])
-        XCTAssertEqual(store.load().first?.words.first?.term, "mine")
+        XCTAssertEqual(store.load().map { $0.words.map(\.term) }, [["mine"], ["starter"]])
 
         try FileManager.default.removeItem(at: store.folder.appendingPathComponent("Two.csv"))
-        _ = store.installStarters(from: source.folder, alreadyGiven: given)
+        _ = store.installStarters(starters, alreadyGiven: given)
         XCTAssertEqual(store.load().map(\.name), ["One"])
     }
 
