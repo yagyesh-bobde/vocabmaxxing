@@ -16,6 +16,9 @@ enum Design {
         static let text = dynamic(light: 0x0D0D0D, dark: 0xFFFFFF, alpha: (1, 0.96))
         static let textSecondary = dynamic(light: 0x0D0D0D, dark: 0xFFFFFF, alpha: (0.65, 0.68))
 
+        /// Something went wrong. Only used on the black island.
+        static let warning = dynamic(light: 0xFFB4A8, dark: 0xFFB4A8)
+
         private static func dynamic(light: Int, dark: Int, alpha: (CGFloat, CGFloat) = (1, 1)) -> NSColor {
             NSColor(name: nil) { appearance in
                 let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
@@ -29,7 +32,9 @@ enum Design {
     enum Font {
         static let headword = NSFont.systemFont(ofSize: 24, weight: .medium)
         static let title = NSFont.systemFont(ofSize: 16, weight: .medium)
+        static let input = NSFont.systemFont(ofSize: 16)
         static let body = NSFont.systemFont(ofSize: 14)
+        static let bodyStrong = NSFont.systemFont(ofSize: 14, weight: .medium)
         static let small = NSFont.systemFont(ofSize: 13)
         static let button = NSFont.systemFont(ofSize: 13, weight: .medium)
         static let tag = NSFont.systemFont(ofSize: 11, weight: .medium)
@@ -153,7 +158,7 @@ final class SurfaceView: NSView {
     required init?(coder: NSCoder) { nil }
     override func draw(_ dirtyRect: NSRect) {
         color.setFill()
-        dirtyRect.fill()
+        bounds.fill(using: .sourceOver) // dirtyRect can be bigger than the view
     }
 }
 

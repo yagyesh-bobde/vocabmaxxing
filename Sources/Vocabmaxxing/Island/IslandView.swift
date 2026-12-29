@@ -1,6 +1,13 @@
 import AppKit
 import VocabmaxxingCore
 
+/// Something the user works with in the island, with the keyboard.
+protocol IslandContent: NSView {
+    var onResize: (() -> Void)? { get set }
+    var onDone: (() -> Void)? { get set }
+    var firstKeyView: NSView { get }
+}
+
 final class IslandView: NSView {
     var onHover: ((Bool) -> Void)?
     var onClick: (() -> Void)?
@@ -9,16 +16,20 @@ final class IslandView: NSView {
     private let clip = CAShapeLayer()
     private let content = NSView()
     private var rows: [NSView] = []
-    private let opened: IslandShape
+    private let layout: [(view: NSView, gap: CGFloat)]
+    private let top: CGFloat
+    private let inset: CGFloat
+    private var opened: IslandShape
     private let closed: IslandShape
     private let calm = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
 
     private static let margin: CGFloat = 40 // room for the shadow and the overshoot
-    private static let inset: CGFloat = 18
+    private static let bottom: CGFloat = 18
 
     var currentShape: CGPath? { shape.presentation()?.path ?? shape.path }
 
-    init(word: Word, topic: String, screen: NSScreen) {
+    /// A word with its topic, meaning and example.
+    convenience init(word: Word, topic: String, screen: NSScreen) {
         let term = Self.label(word.term, Design.Font.headword, Design.Color.text, lines: 2)
         let meaning = Self.label(word.meaning, Design.Font.body, Design.Color.text.withAlphaComponent(0.86), lines: 5)
         let natural = max(term.intrinsicContentSize.width, meaning.intrinsicContentSize.width,
@@ -39,20 +50,35 @@ final class IslandView: NSView {
         var layout: [(view: NSView, gap: CGFloat)] = [(tag, 0), (term, 8)]
         if !word.meaning.isEmpty { layout.append((meaning, 3)) }
         if !word.example.isEmpty { layout.append((ExampleBox(word.example, width: width), 14)) }
+        self.init(layout, width: width, inset: 18, screen: screen)
+        let body = NSRect(x: Self.margin, y: Self.margin, width: opened.width, height: opened.height)
+        addTrackingArea(NSTrackingArea(rect: body, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
+    }
+
+    /// Something to work with. `room` is the most height it can grow to.
+    convenience init(_ view: IslandContent, room: CGFloat, screen: NSScreen) {
+        self.init([(view, 0)], width: view.frame.width, inset: 10, room: room, screen: screen)
+        view.onResize = { [weak self] in self?.fit() }
+    }
+
+    /// Each view with the gap above it, from top to bottom.
+    private init(_ layout: [(view: NSView, gap: CGFloat)], width: CGFloat, inset: CGFloat, room: CGFloat = 0, screen: NSScreen) {
+        self.layout = layout
+        self.inset = inset
         let contentHeight = layout.reduce(0) { $0 + $1.gap + $1.view.frame.height }
 
         // Text starts below the camera on a notched screen.
         let notch = screen.safeAreaInsets.top
-        let top = notch > 0 ? notch + 8 : 16
-        let total = top + contentHeight + Self.inset
-        opened = IslandShape(width: width + Self.inset * 2, height: total, shoulder: 14, corner: Design.Radius.island)
+        top = notch > 0 ? notch + 8 : 16
+        let total = top + contentHeight + Self.bottom
+        opened = IslandShape(width: width + inset * 2, height: total, shoulder: 14, corner: Design.Radius.island)
         if notch > 0, let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea {
             closed = IslandShape(width: screen.frame.width - left.width - right.width, height: notch, shoulder: 0, corner: 10)
         } else {
             closed = IslandShape(width: 160, height: 0, shoulder: 0, corner: 0)
         }
 
-        super.init(frame: NSRect(x: 0, y: 0, width: opened.width + Self.margin * 2, height: total + Self.margin))
+        super.init(frame: NSRect(x: 0, y: 0, width: opened.width + Self.margin * 2, height: max(total, room) + Self.margin))
         appearance = Design.islandAppearance
         wantsLayer = true
         shape.frame = bounds
@@ -69,18 +95,32 @@ final class IslandView: NSView {
         clip.frame = bounds
         content.layer?.mask = clip
 
+        rows = layout.map(\.view)
+        for row in rows {
+            row.wantsLayer = true
+            content.addSubview(row)
+        }
+        place()
+    }
+
+    /// Puts the rows under each other and returns the height of the island around them.
+    @discardableResult
+    private func place() -> CGFloat {
         var y = bounds.height - top
         for (view, gap) in layout {
             y -= gap + view.frame.height
             // Labels pad their text by 2pt, so they start 2pt earlier to line up.
-            view.setFrameOrigin(NSPoint(x: Self.margin + Self.inset - (view is NSTextField ? 2 : 0), y: y))
-            view.wantsLayer = true
-            content.addSubview(view)
+            view.setFrameOrigin(NSPoint(x: Self.margin + inset - (view is NSTextField ? 2 : 0), y: y))
         }
-        rows = layout.map(\.view)
+        return bounds.height - y + Self.bottom
+    }
 
-        let body = NSRect(x: Self.margin, y: Self.margin, width: opened.width, height: total)
-        addTrackingArea(NSTrackingArea(rect: body, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
+    /// Grows or shrinks to the new height of the content.
+    private func fit() {
+        let from = currentShape
+        opened.height = min(place(), bounds.height - Self.margin)
+        let target = opened.path(in: bounds)
+        morph(from: calm ? target : from ?? target, to: opened, response: 0.25, damping: 1, glow: true, fresh: false)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -176,7 +216,7 @@ final class IslandView: NSView {
 
     // MARK: Text
 
-    private static func label(_ text: String, _ font: NSFont, _ color: NSColor, lines: Int) -> NSTextField {
+    static func label(_ text: String, _ font: NSFont, _ color: NSColor, lines: Int) -> NSTextField {
         let label = NSTextField(wrappingLabelWithString: text)
         label.font = font
         label.textColor = color

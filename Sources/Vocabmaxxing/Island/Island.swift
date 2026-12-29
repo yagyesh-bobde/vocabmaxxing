@@ -4,25 +4,53 @@ import VocabmaxxingCore
 /// A black shape that grows out of the notch, shows a word, then shrinks back.
 /// On a screen without a notch it grows out of the top edge instead.
 final class Island {
-    private var panel: NSPanel?
+    private var panel: IslandPanel?
     private var view: IslandView?
     private var timer: Timer?
+    private var onClosed: (() -> Void)?
+    /// The user is typing in it.
+    private(set) var isInUse = false
+
+    private var screen: NSScreen? {
+        let mouse = NSEvent.mouseLocation
+        return NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) } ?? NSScreen.main
+    }
 
     func show(_ word: Word, topic: String, for seconds: Double) {
-        let mouse = NSEvent.mouseLocation
-        guard let screen = NSScreen.screens.first(where: { NSMouseInRect(mouse, $0.frame, false) }) ?? NSScreen.main
-        else { return }
-        timer?.invalidate()
-
-        // Already open on this screen: morph from its current shape to the new word.
-        let old = panel?.screen == screen ? view : nil
+        guard !isInUse, let screen else { return }
         let next = IslandView(word: word, topic: topic, screen: screen)
         next.onHover = { [weak self] inside in
             self?.timer?.invalidate()
             if !inside { self?.closeLater(1.5) }
         }
         next.onClick = { [weak self] in self?.close() }
+        present(next, on: screen)
+        closeLater(seconds)
+    }
 
+    /// Opens something to type in. The app in front stays in front, and gets the keyboard back afterwards.
+    func open(_ content: IslandContent, onClosed: (() -> Void)? = nil) {
+        if isInUse { close() }
+        guard let screen else { onClosed?(); return }
+        content.onDone = { [weak self, weak content] in
+            if let content, content.window === self?.panel { self?.close() }
+        }
+        self.onClosed = onClosed
+        isInUse = true
+        let window = present(IslandView(content, room: 480, screen: screen), on: screen)
+        window.takesKeys = true
+        window.makeKeyAndOrderFront(nil)
+        window.makeFirstResponder(content.firstKeyView)
+        window.onLostKeys = { [weak self, weak content] in
+            if (content as? ShortcutView)?.keepsOpenAfterLosingKeys() != true { self?.close() }
+        }
+    }
+
+    @discardableResult
+    private func present(_ next: IslandView, on screen: NSScreen) -> IslandPanel {
+        timer?.invalidate()
+        // Already open on this screen: morph from its current shape to the new one.
+        let old = panel?.screen == screen ? view : nil
         let frame = NSRect(x: screen.frame.midX - next.frame.width / 2, y: screen.frame.maxY - next.frame.height,
                            width: next.frame.width, height: next.frame.height)
         let window = IslandPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
@@ -40,7 +68,7 @@ final class Island {
         panel?.orderOut(nil)
         panel = window
         view = next
-        closeLater(seconds)
+        return window
     }
 
     private func closeLater(_ seconds: Double) {
@@ -49,9 +77,21 @@ final class Island {
         timer = next
     }
 
-    private func close() {
+    func close() {
         timer?.invalidate()
         guard let closing = view else { return }
+        if isInUse, let panel {
+            isInUse = false
+            // Give the keyboard back now, not after the animation.
+            panel.onLostKeys = nil
+            panel.takesKeys = false
+            if panel.isKeyWindow {
+                panel.orderOut(nil)
+                panel.orderFrontRegardless()
+            }
+            onClosed?()
+            onClosed = nil
+        }
         closing.close { [weak self] in
             // A new word may have replaced this view while it was closing.
             guard let self, self.view === closing else { return }
@@ -63,7 +103,16 @@ final class Island {
 }
 
 private final class IslandPanel: NSPanel {
-    override var canBecomeKey: Bool { false }
+    var takesKeys = false
+    var onLostKeys: (() -> Void)?
+
+    override var canBecomeKey: Bool { takesKeys }
+    override func resignKey() {
+        super.resignKey()
+        onLostKeys?()
+    }
+    /// ⌘W
+    override func performClose(_ sender: Any?) { onLostKeys?() }
     // Let the window cover the menu bar instead of being pushed below it.
     override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
 }
