@@ -1,0 +1,26 @@
+word,meaning,short,example,important
+liveness,something good eventually happens; the system keeps making progress,progress always comes,check liveness: every queued message is eventually sent or fails,
+deadlock freedom,the system never gets stuck with everyone waiting on each other,never all stuck waiting,prove deadlock freedom for these two locks,
+linearizability,"each operation appears to happen instantly, in one real-time order",each op looks instant,"does this balance update need linearizability, or is eventual OK?",
+cache invalidation,deciding when cached data is no longer good,when is cache too old,which mutation needs cache invalidation here?,yes
+TTL,time to live: how long data is kept before it expires,how long a cache lives,set a 5 minute TTL on this cache,
+eventual consistency,"all copies agree in the end, not right away",copies agree a bit later,"the count is eventually consistent, so don't assert on it",
+backpressure,a slow receiver tells a fast sender to slow down,"slow down, I'm full",add backpressure to the upload queue,
+API contract,the agreed shape of requests and responses,agreed request and reply,don't change the API contract,yes
+payload,the actual data carried by a request,the data being sent,"log the payload size, not its content",
+pagination cursor,a pointer to where the next page starts,bookmark for next page,"use a cursor, not page numbers",
+webhook,a server calls your URL when something happens,server calls you back,verify the webhook signature first,
+polling,asking again and again if something changed,keep asking for news,replace polling with the socket event,
+rate limit,the most calls allowed in a period of time,max calls per time,handle the rate limit with a retry-after wait,yes
+authentication,proving who someone is,who are you?,is this an authentication or an authorization bug?,yes
+authorization,checking what someone is allowed to do,what may you do?,check authorization on the server too,yes
+least privilege,give only the access that is needed,only the access you need,request permissions with least privilege,
+sanitize,make outside input safe before using it,clean input before use,sanitize this HTML before you render it,
+encryption at rest,data is encrypted while it is stored,stored data is scrambled,is the token encrypted at rest?,
+schema migration,a step that changes the shape of stored data,change the stored shape,write a schema migration that can roll back,
+backward compatible,old versions keep working after the change,old versions still work,keep the API backward compatible with older apps,yes
+transaction,a group of writes that all succeed or all fail,"many writes, all or none",wrap both writes in one transaction,
+database index,extra data that makes lookups on a column fast,fast lookup for a column,does this query use a database index?,
+denormalize,store copies of data so reads are faster,copy data to read faster,denormalize the last message onto the chat row,
+dead letter queue,a place for jobs that failed too many times,where failed jobs wait,send it to a dead letter queue after 5 tries,
+circuit breaker,stop calling a failing service for a while,stop calling broken API,add a circuit breaker around the AI call,

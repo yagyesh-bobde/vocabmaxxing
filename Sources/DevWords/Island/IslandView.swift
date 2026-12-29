@@ -1,0 +1,188 @@
+import AppKit
+import DevWordsCore
+
+final class IslandView: NSView {
+    var onHover: ((Bool) -> Void)?
+    var onClick: (() -> Void)?
+
+    private let shape = CAShapeLayer()
+    private let clip = CAShapeLayer()
+    private let content = NSView()
+    private var rows: [NSView] = []
+    private let opened: IslandShape
+    private let closed: IslandShape
+    private let calm = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+
+    private static let margin: CGFloat = 40 // room for the shadow and the overshoot
+    private static let inset: CGFloat = 18
+
+    var currentShape: CGPath? { shape.presentation()?.path ?? shape.path }
+
+    init(word: Word, topic: String, screen: NSScreen) {
+        let term = Self.label(word.term, Design.Font.headword, Design.Color.text, lines: 2)
+        let meaning = Self.label(word.meaning, Design.Font.body, Design.Color.text.withAlphaComponent(0.86), lines: 5)
+        let natural = max(term.intrinsicContentSize.width, meaning.intrinsicContentSize.width,
+                          (word.example as NSString).size(withAttributes: [.font: Design.Font.small]).width + 60)
+        let width = ceil(min(max(natural, 300), 372))
+        func height(_ label: NSTextField) -> CGFloat {
+            ceil(label.sizeThatFits(NSSize(width: width, height: .greatestFiniteMagnitude)).height)
+        }
+
+        term.attributedStringValue = NSAttributedString(string: word.term, attributes: [
+            .font: Design.Font.headword, .foregroundColor: Design.Color.text, .kern: Design.headwordTracking,
+        ])
+
+        // Each row with the gap above it. Meaning and example are optional.
+        let tag = TagView(topic, maxWidth: width)
+        term.frame.size = NSSize(width: width + 2, height: height(term))
+        meaning.frame.size = NSSize(width: width + 2, height: height(meaning))
+        var layout: [(view: NSView, gap: CGFloat)] = [(tag, 0), (term, 8)]
+        if !word.meaning.isEmpty { layout.append((meaning, 3)) }
+        if !word.example.isEmpty { layout.append((ExampleBox(word.example, width: width), 14)) }
+        let contentHeight = layout.reduce(0) { $0 + $1.gap + $1.view.frame.height }
+
+        // Text starts below the camera on a notched screen.
+        let notch = screen.safeAreaInsets.top
+        let top = notch > 0 ? notch + 8 : 16
+        let total = top + contentHeight + Self.inset
+        opened = IslandShape(width: width + Self.inset * 2, height: total, shoulder: 14, corner: Design.Radius.island)
+        if notch > 0, let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea {
+            closed = IslandShape(width: screen.frame.width - left.width - right.width, height: notch, shoulder: 0, corner: 10)
+        } else {
+            closed = IslandShape(width: 160, height: 0, shoulder: 0, corner: 0)
+        }
+
+        super.init(frame: NSRect(x: 0, y: 0, width: opened.width + Self.margin * 2, height: total + Self.margin))
+        appearance = Design.islandAppearance
+        wantsLayer = true
+        shape.frame = bounds
+        shape.fillColor = .black
+        shape.lineWidth = 1
+        shape.shadowColor = .black
+        shape.shadowRadius = 14
+        shape.shadowOffset = CGSize(width: 0, height: -6)
+        layer?.addSublayer(shape)
+
+        content.frame = bounds
+        content.wantsLayer = true
+        addSubview(content)
+        clip.frame = bounds
+        content.layer?.mask = clip
+
+        var y = bounds.height - top
+        for (view, gap) in layout {
+            y -= gap + view.frame.height
+            // Labels pad their text by 2pt, so they start 2pt earlier to line up.
+            view.setFrameOrigin(NSPoint(x: Self.margin + Self.inset - (view is NSTextField ? 2 : 0), y: y))
+            view.wantsLayer = true
+            content.addSubview(view)
+        }
+        rows = layout.map(\.view)
+
+        let body = NSRect(x: Self.margin, y: Self.margin, width: opened.width, height: total)
+        addTrackingArea(NSTrackingArea(rect: body, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func mouseEntered(with event: NSEvent) { onHover?(true) }
+    override func mouseExited(with event: NSEvent) { onHover?(false) }
+    override func mouseDown(with event: NSEvent) { onClick?() }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    // MARK: Motion
+
+    func open(from current: CGPath?) {
+        let start = current ?? closed.path(in: bounds)
+        morph(from: calm ? opened.path(in: bounds) : start, to: opened, response: 0.42, damping: 0.8, glow: true, fresh: current == nil)
+        for (index, row) in rows.enumerated() {
+            let delay = calm ? 0 : 0.10 + Double(index) * 0.04
+            fade(row, from: 0, to: 1, rise: calm ? 0 : 8, duration: 0.28, delay: delay)
+        }
+        if calm { fadeWhole(from: 0, to: 1) }
+    }
+
+    func close(done: @escaping () -> Void) {
+        CATransaction.begin()
+        CATransaction.setCompletionBlock(done)
+        if calm {
+            fadeWhole(from: 1, to: 0)
+        } else {
+            rows.forEach { fade($0, from: $0.layer?.presentation()?.opacity ?? 1, to: 0, rise: 0, duration: 0.14, delay: 0) }
+            morph(from: currentShape ?? opened.path(in: bounds), to: closed, response: 0.4, damping: 1, glow: false, fresh: false)
+        }
+        CATransaction.commit()
+    }
+
+    private func morph(from: CGPath, to: IslandShape, response: Double, damping: Double, glow: Bool, fresh: Bool) {
+        let target = to.path(in: bounds)
+        let spring = CASpringAnimation(keyPath: "path")
+        spring.mass = 1
+        spring.stiffness = pow(2 * .pi / response, 2)
+        spring.damping = 4 * .pi * damping / response
+        spring.duration = min(spring.settlingDuration, 0.9)
+        spring.fromValue = from
+        spring.toValue = target
+
+        // A faint edge and shadow keep the shape visible on dark windows. Both vanish when it is closed.
+        let edge = CABasicAnimation(keyPath: "strokeColor")
+        let shadow = CABasicAnimation(keyPath: "shadowOpacity")
+        let edgeColor = NSColor(white: 1, alpha: glow ? 0.16 : 0).cgColor
+        edge.fromValue = fresh ? NSColor(white: 1, alpha: 0).cgColor : shape.presentation()?.strokeColor ?? edgeColor
+        edge.toValue = edgeColor
+        shadow.fromValue = fresh ? 0 : shape.presentation()?.shadowOpacity ?? 0.4
+        shadow.toValue = glow ? 0.4 : 0
+        edge.duration = 0.25
+        shadow.duration = 0.25
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        shape.path = target
+        clip.path = target
+        shape.strokeColor = edgeColor
+        shape.shadowOpacity = glow ? 0.4 : 0
+        CATransaction.commit()
+        shape.add(spring, forKey: "path")
+        clip.add(spring, forKey: "path")
+        shape.add(edge, forKey: "edge")
+        shape.add(shadow, forKey: "shadow")
+    }
+
+    private func fade(_ row: NSView, from: Float, to: Float, rise: CGFloat, duration: Double, delay: Double) {
+        row.alphaValue = CGFloat(to)
+        let opacity = CABasicAnimation(keyPath: "opacity")
+        opacity.fromValue = from
+        opacity.toValue = to
+        let slide = CABasicAnimation(keyPath: "transform.translation.y")
+        slide.fromValue = rise
+        slide.toValue = 0
+        let group = CAAnimationGroup()
+        group.animations = [opacity, slide]
+        group.duration = duration
+        group.beginTime = CACurrentMediaTime() + delay
+        group.fillMode = .backwards
+        group.timingFunction = CAMediaTimingFunction(controlPoints: 0.23, 1, 0.32, 1)
+        row.layer?.add(group, forKey: "fade")
+    }
+
+    private func fadeWhole(from: Float, to: Float) {
+        alphaValue = CGFloat(to)
+        let opacity = CABasicAnimation(keyPath: "opacity")
+        opacity.fromValue = from
+        opacity.toValue = to
+        opacity.duration = 0.2
+        layer?.add(opacity, forKey: "fade")
+    }
+
+    // MARK: Text
+
+    private static func label(_ text: String, _ font: NSFont, _ color: NSColor, lines: Int) -> NSTextField {
+        let label = NSTextField(wrappingLabelWithString: text)
+        label.font = font
+        label.textColor = color
+        label.isSelectable = false
+        label.maximumNumberOfLines = lines
+        label.cell?.truncatesLastVisibleLine = true
+        return label
+    }
+}

@@ -1,0 +1,26 @@
+word,meaning,short,example,important
+frame budget,"16.7ms at 60Hz, 8.3ms at 120Hz","16.7ms (60Hz), 8.3 (120)",keep scroll work within frame budget,yes
+TTI,time until the app is usable,time until app is usable,find what blocks TTI on cold start,
+cold / warm start,new process / process still alive,new / still-alive process,measure cold start only,yes
+referential stability,same object or function between renders,same object every render,keep renderItem props referentially stable,yes
+overdraw,same pixel painted many times,pixel painted many times,reduce overdraw in the chat bubble,
+jank,visible stutter when frames are missed,"stutter, missed frames",find the source of jank in this list,yes
+virtualization,render only the rows on or near the screen,only render visible rows,"is this list virtualized, or inside a ScrollView?",yes
+memoization,save a result and reuse it when the inputs match,save and reuse a result,memoize only if profiling shows it helps,yes
+re-render,a component function runs again,component runs again,find why this row re-renders on every keystroke,yes
+memory leak,memory that is no longer needed but never freed,memory never given back,check the listener for a memory leak,yes
+bottleneck,"the slowest part, which limits everything else",slowest part limits all,find the bottleneck before you optimise,yes
+profiling,measuring where time and memory really go,measure where time goes,"profile first, then change one thing",yes
+latency,how long one request or action takes,wait for one thing,"measure send latency, not throughput",yes
+throughput,how much work gets done per second,work done per second,batch the writes to raise throughput,
+p95,95% of requests are faster than this number,95 of 100 are faster,"report p95 latency, not the average",yes
+lazy loading,load something only when it is needed,load only when needed,lazy load the settings screen,
+prefetching,load something before the user asks for it,load before it's needed,prefetch the profile when the row appears,
+code splitting,break the code into parts that load separately,break code into chunks,code split the editor out of the main bundle,
+tree shaking,the bundler removes code nobody imports,drops unused code,does this import break tree shaking?,
+batching,group many small operations into one,group many into one,batch these state updates into one render,
+main thread,the thread that handles touch and drawing,thread that draws the UI,move the JSON parsing off the main thread,yes
+garbage collection,"the runtime frees memory nobody uses, sometimes with a pause",frees unused memory,avoid allocations in the scroll handler to cut GC,
+hot path,"code that runs very often, so its speed matters",code that runs very often,keep logging out of the hot path,
+big O,how the cost grows as the input grows,how cost grows with size,"this is O(n²), can a map make it O(n)?",
+N+1 query,"one query for a list, then one more for every row","one query per row, oops",check this endpoint for N+1 queries,yes

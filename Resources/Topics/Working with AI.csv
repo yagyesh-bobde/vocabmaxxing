@@ -1,0 +1,21 @@
+word,meaning,short,example,important
+root cause,"the real reason, not the symptom","real reason, not symptom",find the root cause before fixing,yes
+minimal repro,smallest steps that show the bug,smallest steps to the bug,write a minimal repro first,yes
+invariant,something that must always be true,must always be true,invariant: a message never appears twice,yes
+blast radius,what else a change could break,what else could break,list the blast radius of this edit,yes
+non-goals,what not to touch,what not to touch,non-goals: no styling changes,yes
+acceptance criteria,how we know it's done,how we know it's done,done when it works offline and on Android 10,yes
+vacuously true,"true only because there are no cases to check, e.g. a test over an empty list",true: no cases to check,make sure this test isn't vacuously true on an empty list,
+refactor,change the structure without changing behaviour,"cleaner code, same result","refactor only, no behaviour change",yes
+scope creep,a task slowly grows past what was asked,the task keeps growing,"avoid scope creep, list extras separately",yes
+trade-off,you gain one thing and give up another,"gain one, lose another",give me two options with trade-offs,yes
+constraint,a limit the solution must respect,a limit you must respect,constraint: no new dependencies,yes
+assumption,something treated as true without checking,"believed, not checked",list your assumptions before you start,yes
+ground truth,the real answer that you compare against,"the real, checked answer",treat the server log as ground truth,yes
+context window,how much text the AI can look at in one go,how much AI can hold,"keep the context window small, read only these files",yes
+few-shot example,a few sample answers that show the AI what you want,show AI a few samples,here are two few-shot examples of the tone,
+hallucination,the AI states something false as if it were true,AI makes something up,"check the API exists, don't hallucinate it",yes
+guardrail,a rule that stops the AI from doing harm,rule against bad moves,guardrail: never delete user data,
+dry run,show what would happen without doing it,"show it, don't do it",do a dry run and show me the list first,yes
+diff,the exact lines that changed,what lines changed,keep the diff small and easy to review,yes
+surgical change,the smallest change that does the job,touch only what you must,"make a surgical change, no reformatting",yes

@@ -1,0 +1,39 @@
+word,meaning,short,example,important
+race condition,result depends on which finishes first,result depends on timing,check for a race between send and refetch,yes
+stale closure,callback holds an old value,callback has old value,is this a stale closure?,yes
+idempotent,running it twice has the same effect as once,twice = same as once,make purchase retry idempotent,yes
+single source of truth,a value lives in one place,a value lives in one place,"derive it, keep one source of truth",yes
+debounce / throttle,wait for a pause / limit the rate,wait for pause / limit rate,"debounce search, throttle scroll events",yes
+exponential backoff + jitter,"retries spread out, with randomness","spaced, random retries",reconnect the socket with backoff and jitter,
+regression,something that used to work and now does not,"it worked before, now not",add a test so this regression can't come back,yes
+edge case,an unusual input or state that may break things,rare input that breaks it,list the edge cases before you code,yes
+heisenbug,a bug that vanishes when you try to observe it,bug hides when you look,"this may be a heisenbug, use logs and not breakpoints",
+off-by-one,a count or index is wrong by exactly one,one too many or too few,check the pagination for an off-by-one,
+flaky test,a test that passes or fails without code changes,passes only sometimes,"find why the test is flaky, don't just retry it",yes
+deadlock,two tasks each wait for the other forever,two wait on each other,can these two locks deadlock?,
+mutex,a lock that lets only one task in at a time,"one at a time, please",guard the token refresh with a mutex,
+atomic,happens completely or not at all,all of it or none of it,make the balance and order update atomic,yes
+side effect,a change outside the function's return value,changes things outside,move side effects out of render,yes
+pure function,same input gives same output and changes nothing else,"same input, same output",extract the price logic into a pure function,yes
+derived state,"a value calculated from other state, not stored","worked out, not stored","make the total derived state, not a useState",yes
+immutability,"data is never changed in place, only copied","make a copy, don't edit",update the list immutably,
+state machine,a fixed set of states with allowed moves between them,"fixed states, clear moves",model the upload as a state machine,yes
+impossible state,a mix of values that should never exist together,combo that can't be real,change the types so impossible states can't compile,
+hydration,filling an app or page with saved or server data,saved data fills the app,wait for store hydration before you redirect,
+cancellation,stopping work whose result is no longer needed,stop work nobody needs,cancel the old search request when the text changes,
+unmount,a component is removed from the screen,component is removed,clean up the subscription on unmount,
+fail fast,stop with a clear error as soon as something is wrong,stop at first bad sign,fail fast if the env variable is missing,yes
+null safety,the types force you to handle missing values,handle missing values,fix the null safety here without using !,
+separation of concerns,each part of the code does one job,one job for each part,split fetching from UI for separation of concerns,yes
+coupling,how much one part depends on another,parts tied together,reduce coupling between chat and payments,yes
+cohesion,how well the things in one module belong together,what belongs together,move these helpers to improve cohesion,
+abstraction,a simple front that hides messy details,hides the messy details,don't add an abstraction for one use,yes
+boilerplate,repeated setup code that says little,same setup every time,cut the boilerplate in these screens,
+technical debt,a quick shortcut that costs more work later,shortcut you pay for later,"note the technical debt, don't fix it now",
+dependency injection,give a part what it needs instead of letting it create it,"pass it in, don't make it",inject the clock so we can test time,
+composition,build bigger things by joining small ones,build big from small parts,"use composition, not ten boolean props",
+prop drilling,passing props through layers that don't use them,props through layers,remove the prop drilling with a small context,
+controlled input,an input whose value lives in React state,React state owns the text,is this a controlled input? typing feels slow,
+discriminated union,a type where one field tells you which shape it is,type picked by a tag,"use a discriminated union for loading, error and data",
+type narrowing,a check that makes a type more exact,checks make a type exact,"narrow the type, don't cast it",
+exhaustive check,the compiler complains if you miss a case,finds the missed case,add an exhaustive check to this switch,

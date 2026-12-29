@@ -1,0 +1,49 @@
+word,meaning,short,example,important
+hit slop,touch area larger than the visible icon,tap area bigger than icon,add hit slop so the target is 44pt,yes
+interruptible animation,can be grabbed or reversed midway,grab or reverse it midway,make the sheet interruptible,
+velocity handoff,animation continues at your finger's speed,keeps finger's speed,hand off gesture velocity to the spring,
+rubber-banding,resistance when dragging past the edge,resists past the edge,rubber-band past the top snap point,
+shared element transition,an item morphs from one screen to the next,morphs across screens,shared element from avatar to profile,
+stagger,items animate in one after another,items animate one by one,stagger rows by 40ms,
+scrim,dim layer behind a modal,dim layer behind a modal,fade the scrim with drag progress,
+layout shift,content jumps when something loads,content jumps on load,"reserve image height, no layout shift",yes
+safe area insets,space for the notch and home bar,"room for notch, home bar",respect the bottom inset,yes
+edge-to-edge,content draws behind the system bars,draws under system bars,check this screen in edge-to-edge,
+scroll anchoring,position holds when items are added,position holds on insert,anchor scroll when older messages prepend,
+skeleton,grey placeholder shaped like the content,grey placeholder shapes,skeleton must match the final layout,yes
+stale-while-revalidate,"show the cache, refresh quietly","show cache, then refresh","use SWR, no spinner on revisit",
+coyote time,short grace period where a late input still counts,late input still counts,add 100ms of coyote time after the finger leaves the button,
+hitstop,brief freeze on impact to make a hit feel strong,brief freeze on impact,add 60ms of hitstop when the card slams down,
+impact frame,a stylised frame flashed at the moment of impact,stylised frame on impact,flash one white impact frame when the streak badge lands,
+perceived latency,"how slow it feels, not how slow it is",how slow it feels,"cut perceived latency on send, even if the API stays slow",yes
+optimistic UI,"show success now, roll back if the server fails","show it now, undo on fail","make the like button optimistic, roll back on error",yes
+graceful degradation,"still works, with less, when something fails","still works, with less","if images fail, degrade gracefully to initials",yes
+progressive disclosure,"show basics first, details on demand","basics first, then details",use progressive disclosure for the advanced settings,yes
+information scent,cues that hint what is behind a link or button,link hints what's behind,improve the information scent of these tab labels,
+snap point,a position where a sheet or list comes to rest,where a sheet stops,add snap points at 40% and 90%,
+spring animation,"motion driven by stiffness and damping, not a fixed duration",moves by physics,use a spring with no overshoot,
+damping,how quickly a spring stops bouncing,how fast a spring calms,raise the damping so it settles without a bounce,
+easing curve,how an animation speeds up and slows down,how speed changes,use an ease-out curve for things entering,
+overshoot,"motion goes past the target, then settles back","goes past, then settles",a tiny overshoot on the like button only,
+haptic feedback,a small vibration that confirms an action,small vibration on touch,light haptic when the sheet snaps,
+press state,how a control looks while a finger is on it,look while finger is down,every button needs a visible press state,
+affordance,a visual hint that shows how something can be used,looks like you can use it,the card has no affordance that it can be swiped,
+gesture conflict,two gestures compete for the same touch,"two gestures, one touch",fix the gesture conflict between the swipe and the scroll,
+parallax,background and foreground move at different speeds,"layers, two speeds",subtle parallax on the header image,
+crossfade,one view fades out while another fades in,one fades into another,crossfade the skeleton into the content,
+reduced motion,a system setting that asks apps for less animation,setting for less animation,"respect reduced motion, use a fade instead",
+microinteraction,a tiny animated response to a single action,tiny reply to a tap,add a microinteraction when a message sends,
+visual hierarchy,"size, weight and colour show what matters first",what the eye sees first,"fix the visual hierarchy, the price should win",
+whitespace,empty space that separates and groups things,empty space that groups,"add whitespace between sections, not lines",
+design token,"a named value for a colour, size or space",a named colour or size,"use design tokens, no raw hex values",
+intrinsic size,the size a view wants from its own content,size set by the content,let the button use its intrinsic width,
+aspect ratio,the ratio of width to height,width compared to height,lock the image to a 4:5 aspect ratio,
+truncation,"long text is cut off, usually with an ellipsis",long text cut with …,"truncate the name to one line, never the price",
+empty state,what a screen shows when there is no data,screen with no data yet,design the empty state with one clear action,
+z-index,the order in which overlapping views stack,which layer sits on top,the toast should sit above the modal's z-index,
+sticky header,a header that stays put while content scrolls,header stays on scroll,make the section titles sticky headers,
+breakpoint,a screen width where the layout changes,width that shifts layout,add a tablet breakpoint with two columns,
+optical alignment,"adjusted to look right, even if the numbers differ","aligned by eye, not maths",optically align the play icon in its circle,
+contrast ratio,how strongly text stands out from its background,text vs its background,check the contrast ratio is at least 4.5:1,
+dynamic type,text scales with the user's font size setting,text follows user's size,check this screen at the largest dynamic type size,
+focus order,the order a screen reader or keyboard moves through,screen reader's order,fix the focus order in this modal,

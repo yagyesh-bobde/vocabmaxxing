@@ -1,0 +1,15 @@
+word,meaning,short,example,important
+cell recycling,list reuses row views,list reuses row views,check for state leaking through recycling,
+worklet,JS function that can run on the UI thread,JS that runs on UI thread,"do this in a worklet, no JS thread trip",
+process death,Android kills the app in the background,Android kills the app,restore the draft after process death,
+memory pressure,the system is low on memory and may kill apps,system is low on memory,clear the image cache on memory pressure,
+deep link,a link that opens one exact screen in the app,link opens one screen,test the deep link from a cold start,yes
+navigation stack,the pile of screens you can go back through,pile of open screens,reset the navigation stack after login,
+native module,native code that JavaScript can call,native code JS can call,"do we need a native module, or is JS fine?",
+JSI,"lets JavaScript call C++ directly, without the old bridge",JS talks straight to C++,use a JSI library for storage,
+Fabric,React Native's new rendering system,new React Native UI,does this library support Fabric?,
+Hermes,the JavaScript engine made for React Native,React Native JS engine,"profile this with Hermes, not in Chrome",
+OTA update,send new JavaScript without a store release,"new JS, no store review",can this fix ship as an OTA update?,
+symbolication,turn crash addresses into real function names,addresses into names,symbolicate this crash before you guess,
+ANR,App Not Responding: the main thread was blocked too long,Android app is stuck,find what blocks the main thread in this ANR,yes
+foreground service,Android work that keeps running and shows a notification,visible Android work,does this upload need a foreground service?,

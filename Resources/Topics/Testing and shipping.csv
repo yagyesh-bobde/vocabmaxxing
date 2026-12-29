@@ -1,0 +1,16 @@
+word,meaning,short,example,important
+feature flag,a switch that turns a feature on or off remotely,on/off switch in the app,put this behind a feature flag,yes
+staged rollout,release to a small share of users first,release to a few first,start with a 5% staged rollout,
+canary release,a small group gets the new version to spot trouble early,small test group first,ship a canary release and watch the crashes,
+rollback,return to the last version that worked,go back to last good one,write the rollback plan first,yes
+kill switch,a remote way to turn a feature off at once,turn it off right now,add a kill switch for the new paywall,
+telemetry,data the app sends about how it is running,data on how the app acts,add telemetry for failed sends,
+observability,"being able to tell what is wrong from logs, metrics and traces",see inside from outside,improve observability before the next release,
+smoke test,a quick test that the main things work,quick check it's alive,run a smoke test on the release build,yes
+unit test,a test for one small piece of code,tests one small piece,write a unit test for the date parser,
+integration test,a test that parts work together,tests parts together,add an integration test for login and refresh,
+end-to-end test,a test that acts like a real user,tests the whole flow,write one end-to-end test for checkout,
+happy path,the flow where everything goes right,when all goes right,don't only test the happy path,yes
+mock,a fake stand-in used in a test,fake part for a test,"mock the network, not the function we test",
+test fixture,fixed sample data used by tests,fixed sample data,reuse the existing user fixture,
+assertion,a check in a test or in code that must be true,a check that must pass,"make the assertion fail first, then fix the code",
