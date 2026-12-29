@@ -26,6 +26,8 @@ lipo -create $programs -output "$raw/Contents/MacOS/Vocabmaxxing"
 cp Resources/Info.plist "$raw/Contents/"
 cp Resources/AppIcon.icns "$raw/Contents/Resources/"
 
+cp "Resources/Everyday words.csv" "$raw/Contents/Resources/EverydayWords.csv"
+
 # One file for all topics: many small files take more space on disk.
 topics="$raw/Contents/Resources/Topics.plist"
 plutil -create xml1 "$topics"

@@ -1,4 +1,5 @@
 import Foundation
+import VocabmaxxingCore
 
 /// Everything the app remembers between launches, apart from the words.
 final class Settings {
@@ -28,6 +29,12 @@ final class Settings {
     var wordOnly: Bool {
         get { store.bool(forKey: "wordOnly") }
         set { store.set(newValue, forKey: "wordOnly") }
+    }
+
+    /// Opens the search from any app.
+    var searchShortcut: Shortcut {
+        get { store.string(forKey: "searchShortcut").flatMap(Shortcut.init(saved:)) ?? .standard }
+        set { store.set(newValue.saved, forKey: "searchShortcut") }
     }
 
     /// Topics that are switched off. New topics start switched on.

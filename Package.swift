@@ -8,6 +8,6 @@ let package = Package(
         // Words, CSV files and shuffling. No UI, so it is easy to test.
         .target(name: "VocabmaxxingCore"),
         .executableTarget(name: "Vocabmaxxing", dependencies: ["VocabmaxxingCore"]),
-        .testTarget(name: "VocabmaxxingCoreTests", dependencies: ["VocabmaxxingCore"]),
+        .testTarget(name: "VocabmaxxingCoreTests", dependencies: ["VocabmaxxingCore"], exclude: ["Questions"]),
     ]
 )

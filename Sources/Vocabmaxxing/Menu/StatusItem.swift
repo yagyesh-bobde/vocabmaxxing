@@ -52,6 +52,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
         }
         menu.addItem(.separator())
 
+        settings.searchShortcut.show(on: add("Search Words…", to: menu) { $0.toggleSearch() })
         addTopics(to: menu)
         add("Edit Words…", to: menu) { $0.editWords() }
         menu.addItem(.separator())
@@ -64,6 +65,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
             $0.settings.popupSeconds = $1
             $0.popUp()
         }
+        add("Search Shortcut…", to: menu) { $0.pickSearchShortcut() }
         add("Pop Sound", to: menu, on: !settings.silent) {
             $0.settings.silent.toggle()
             if !$0.settings.silent { $0.popUp() }
@@ -106,14 +108,16 @@ final class StatusItem: NSObject, NSMenuDelegate {
         return entry
     }
 
+    @discardableResult
     private func add(_ title: String, to menu: NSMenu, on: Bool = false, enabled: Bool = true,
-                     action: @escaping (AppController) -> Void) {
+                     action: @escaping (AppController) -> Void) -> NSMenuItem {
         let entry = NSMenuItem(title: title, action: #selector(run(_:)), keyEquivalent: "")
         entry.target = self
         entry.state = on ? .on : .off
         entry.isEnabled = enabled
         entry.representedObject = action
         menu.addItem(entry)
+        return entry
     }
 
     @objc private func run(_ sender: NSMenuItem) {

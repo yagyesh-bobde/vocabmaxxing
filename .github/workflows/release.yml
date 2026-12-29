@@ -1,0 +1,69 @@
+# Makes a release when a new version reaches main: signed, checked by Apple, with the notes from CHANGELOG.md.
+# Does nothing when the version in Resources/Info.plist was already released.
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for a new version
+        id: version
+        run: |
+          version="$(./scripts/notes.sh)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "Version $version is already released." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.new
+        run: swift test
+      - name: Unlock the signing certificate
+        if: steps.version.outputs.new
+        env:
+          CERTIFICATE: ${{ secrets.SIGNING_CERTIFICATE }}
+          PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [[ -z "$CERTIFICATE" ]]; then
+            echo "::error::Add the signing secrets first. CONTRIBUTING.md lists them."
+            exit 1
+          fi
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          lock="$(uuidgen)"
+          base64 -d <<< "$CERTIFICATE" > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$lock" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$lock" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$lock" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          rm "$RUNNER_TEMP/certificate.p12"
+      - name: Build, sign and get it checked by Apple
+        if: steps.version.outputs.new
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM: ${{ secrets.APPLE_TEAM }}
+        run: ./scripts/release.sh
+      - name: Make the release
+        if: steps.version.outputs.new
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          ./scripts/notes.sh notes > "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" build/Vocabmaxxing.dmg build/Vocabmaxxing.zip \
+            --target "$GITHUB_SHA" --title "Vocabmaxxing $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+      - name: Remove the signing certificate
+        if: always() && steps.version.outputs.new
+        run: security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true

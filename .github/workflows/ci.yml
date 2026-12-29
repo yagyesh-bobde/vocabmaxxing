@@ -10,5 +10,6 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - run: ./scripts/notes.sh notes
       - run: swift test
       - run: ./scripts/build.sh

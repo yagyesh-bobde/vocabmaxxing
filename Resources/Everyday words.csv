@@ -1,0 +1,230 @@
+word,also
+liveness,it never gets stuck forever; work always moves forward; it will finish some day
+deadlock freedom,nobody is stuck waiting; never freezes because of waiting
+linearizability,everyone sees the newest value right away; things happen in a clear order
+cache invalidation,showing old data; clear saved data; refresh after a change; know when to throw away a saved copy
+TTL,expiry time; how long to keep it; when saved data runs out
+eventual consistency,numbers differ for a moment then match; slow to sync; different devices show different data for a while
+backpressure,too much coming in at once; slow down the sender; overloaded; flooded with data
+API contract,what the server promises to send back; agreement between app and server; format of the data
+payload,what is inside the request; body of the message; the data you send
+pagination cursor,load the next page; remember where I was in a long list; get more results
+webhook,tell me when it happens; get notified by another service; automatic message from another site
+polling,check every few seconds; keep refreshing; are we there yet
+rate limit,too many requests; blocked for asking too often; stop people spamming; only so many tries per minute
+authentication,log in; sign in; password; prove it is really you; check identity
+authorization,permissions; who can see or change this; admins only; are you allowed
+least privilege,don't give too many permissions; only the keys you need; limited access
+sanitize,remove dangerous code from what users type; stop hackers typing code; clean the text
+encryption at rest,lock saved files; scramble the database; stolen disk can't be read; keep stored data secret
+schema migration,change the database tables; add a column; update the structure of the data
+backward compatible,don't break old users; people who did not update; works with older versions
+transaction,if one part fails undo everything; save several things together
+database index,slow query; speed up search in a table; find rows quickly
+denormalize,keep the same data in two places for speed; avoid joining tables
+dead letter queue,jobs that keep failing; put broken messages aside; look at failed tasks later
+circuit breaker,stop trying when the other server is down; give a broken service a rest
+confirmation bias,only seeing what I want to believe; ignoring facts that disagree; I was right all along
+sunk cost,I already paid so I keep going; can't quit because I spent so much; throwing good money after bad
+opportunity cost,what I could have done instead; what I miss by saying yes; price of not choosing the other thing
+first principles,think from scratch; start from zero; forget how others do it; break it down to the basics
+second-order effect,and then what happens; knock-on result; side results later; chain reaction
+survivorship bias,only looking at successful people; you never hear from those who lost
+anchoring,stuck on the first number; the first price changes what feels fair
+correlation,happen together but not because of each other; linked but not the reason; coincidence
+Occam's razor,simplest explanation; don't overcomplicate it; most obvious answer
+Hanlon's razor,they didn't mean it; not evil just careless; probably an accident
+base rate,how often does this normally happen; usual odds; how likely in general
+false dilemma,only two options; either this or that; with us or against us
+straw man,twisting my words; I never said that; putting words in my mouth
+steel man,argue the other side fairly; make their argument as strong as possible
+trade-off,pros and cons; can't have both; get this but lose that; downside of a choice
+race condition,two things happen at the same time; wrong order; sometimes one finishes before the other; timing bug
+stale closure,function remembers an old value; shows the previous number; value does not update inside
+idempotent,safe to repeat; clicked twice; charged twice; pressing again changes nothing; duplicate order
+single source of truth,same data in two places does not match; keep it in one spot; one official copy
+debounce / throttle,wait until I stop typing; too many calls while typing; don't run it so often; slow down events
+exponential backoff + jitter,wait longer each time before trying again; retry later; don't all retry at once
+regression,it used to work; worked yesterday; an update broke it; old bug came back
+edge case,weird situation; rare problem; strange input; what if someone does something odd
+heisenbug,bug goes away when I check; can't catch the bug; disappears when debugging
+off-by-one,count is one too high; missing the last item; starts at zero or one
+flaky test,sometimes passes sometimes fails; test fails randomly; works when I run it again
+deadlock,both stuck waiting for each other; frozen because each needs the other; standoff
+mutex,one at a time; take turns; lock the door while using it
+atomic,all or nothing; can't be half done; no half finished state
+side effect,it also changes something else; hidden change; does more than it says
+pure function,same result every time; doesn't touch anything else; predictable
+derived state,calculate it instead of saving it; work it out from other values
+immutability,can't be changed; never edit the original; make a new copy
+state machine,which step are we on; clear steps and what can come next; steps of a process
+impossible state,should never happen; loading and error at the same time; makes no sense together
+hydration,loading saved data when the app opens; fill the page with data; page is there but not ready
+cancellation,I changed my mind; stop the old request; don't need it anymore
+unmount,leaving the screen; when the page goes away; component disappears
+fail fast,crash early; show the error right away; don't keep going when it is broken
+null safety,value is missing; undefined is not a function; crash because something is empty
+separation of concerns,don't mix everything together; each file has its own job; keep things apart
+coupling,change one thing and another breaks; too connected; tangled code
+cohesion,things that belong together stay together; keep related code in one place
+abstraction,hide the complicated stuff; simple outside; don't need to know how it works inside
+boilerplate,writing the same code over and over; copy paste code; setup you always need
+technical debt,quick and dirty; messy code we fix later; cut corners; old code slows us down
+dependency injection,hand it over from outside; swap parts for testing; give it what it needs
+composition,put small pieces together; like lego; build from blocks
+prop drilling,passing data down through many levels; hand it down again and again
+controlled input,text box controlled by code; the app decides what the field shows
+discriminated union,tell which kind it is by one field; one of several shapes; label says the type
+type narrowing,check what kind it is first; make sure it is text before using it
+exhaustive check,did I handle every option; forgot a case; cover all possibilities
+concise,short and to the point; no extra words; keep it brief
+nuance,tiny difference that matters; not black and white; subtle detail
+candid,tell the truth; say it straight; being open and honest
+ambiguous,not clear what it means; confusing; could be two things; vague
+pragmatic,practical; do what works; realistic not perfect
+tangible,something you can touch; real results; see and feel it
+mitigate,make a problem smaller; reduce the damage; lower the risk
+resilient,bounces back; gets up again; tough; recovers after a hard time
+meticulous,pays attention to every detail; super careful; picky; precise
+ubiquitous,it is everywhere; everyone has it; you see it all the time
+ephemeral,gone quickly; doesn't last; temporary; disappears after a while
+serendipity,happy accident; found it by luck; lucky surprise
+reciprocate,return the favor; give back; do the same for them
+succinct,few words; short answer; brief
+empathy,put yourself in their shoes; understand feelings; care how others feel
+compound interest,interest on interest; money grows by itself; savings snowball
+cash flow,money in and out; running out of money each month; can we pay the bills
+revenue,total sales; money before costs; how much we sold
+profit margin,how much I keep; what is left after costs; earn on each sale
+liquidity,sell it fast; how quickly can I get cash; money is stuck in something
+asset,something valuable I own; things worth money; house or shares
+liability,money I owe; debt; loan; what costs me
+depreciation,worth less every year; loses value as it gets old; car value drops
+inflation,prices going up; everything gets more expensive; money is worth less
+diversification,don't put all your eggs in one basket; spread the risk; invest in different things
+break-even,no profit no loss; earn back what we spent; cover the costs
+churn,customers leaving; people cancel their subscription; losing users
+leverage,invest with borrowed money; use a loan to win more; bigger risk with debt
+due diligence,do your homework before buying; check everything before signing; research a company
+economies of scale,cheaper when you make a lot; bulk is cheaper; bigger factories save money
+frame budget,time to draw one picture; how many milliseconds per frame; keep it at 60 fps
+TTI,when can I start using it; time until buttons work; how long opening takes
+cold / warm start,opening the app for the first time; app was closed; start from nothing
+referential stability,same object every time; new function on every render; looks equal but is not the same
+overdraw,painting the same spot many times; drawing on top of drawing; wasted drawing
+jank,scrolling is not smooth; laggy animation; choppy; stutters; app feels jumpy
+virtualization,only draw what is on the screen; long list is slow; thousands of rows
+memoization,don't calculate the same thing twice; remember the answer; save the result
+re-render,draws again for no reason; component updates too often; refreshes the screen again
+memory leak,uses more and more memory; memory keeps growing; app gets slower the longer it runs
+bottleneck,the slowest part; what is holding everything up; the part that limits speed
+profiling,find out why it is slow; measure speed; see what takes the most time
+latency,delay; how long until it answers; waiting time; lag
+throughput,how much can it handle; how many per second; amount of work done
+p95,almost everyone gets it faster than this; speed for the slowest users; worst case times
+lazy loading,load it only when you scroll there; don't load everything at once; wait until needed
+prefetching,get it ready ahead of time; load the next page early; load before they click
+code splitting,app file is too big; download only the part you need; smaller pieces of code
+tree shaking,remove code we don't use; drop unused stuff from the build; make the bundle smaller
+batching,do many things in one go; send them together; group small jobs
+main thread,app freezes during heavy work; screen is blocked; the part that handles touches
+garbage collection,automatic memory cleanup; throws away unused memory; pauses to clean up
+hot path,runs all the time; code used most; most important code to make fast
+big O,gets slow with more data; how it scales; how much slower with twice the items
+N+1 query,too many database calls; one call for every item; asks the database in a loop
+cell recycling,reuse rows while scrolling; old picture flashes in a row; wrong image in the list
+worklet,smooth animation code on the other thread; animation without javascript lag
+process death,phone closes my app in the background; lost my text when I came back; app restarted by itself
+memory pressure,phone is running out of memory; closes apps because memory is full
+deep link,open a page in the app from a link; link goes straight to a screen; tap a notification and land on a page
+navigation stack,back button; which screens are open; go back to the last screen
+native module,use phone features from javascript; write swift or kotlin for the app
+JSI,fast connection between javascript and native code; no bridge
+Fabric,new way react native draws the screen; new architecture
+Hermes,runs the javascript in the app; engine that makes the app start faster
+OTA update,update without the app store; fix a bug without waiting for review; push new code to phones
+symbolication,make a crash report readable; numbers instead of names in the crash
+ANR,app is not responding; app froze; popup asking to close the app or wait
+foreground service,keep running when the app is closed; music keeps playing; notification that stays while it works
+feature flag,turn it on or off without an update; hide a new feature; show it to some users only
+staged rollout,release slowly; give it to a few percent first; not everyone at once
+canary release,try the new version on a few people; early warning before everyone gets it
+rollback,go back to the old version; undo the release; put it back how it was
+kill switch,turn it off right now; emergency off button; shut down a feature
+telemetry,collect usage data; how is the app doing; numbers sent home by the app
+observability,see what is going on inside; find out what went wrong; logs and charts
+smoke test,quick check; does it even start; basic check before release
+unit test,test one small piece; check a single function
+integration test,do the parts work together; test two pieces connected
+end-to-end test,test everything like a real user; click through the whole app; full test from start to finish
+happy path,everything goes right; nothing goes wrong; perfect case; normal use
+mock,fake version for testing; pretend server; stand-in
+test fixture,example data for tests; sample user; ready made test data
+assertion,check that it is true; expected result; test says it should equal
+hit slop,button too small to tap; bigger touch area; hard to press the icon; keep missing the button
+interruptible animation,stop it halfway; grab it while it moves; change direction in the middle; don't make me wait for the animation
+velocity handoff,keeps going at the speed I threw it; flick; follows my finger then glides
+rubber-banding,stretchy at the end of the list; pulls back when you scroll too far; elastic edge
+shared element transition,picture grows into the next page; small photo becomes the big one; moves from one screen to another
+stagger,one after another; items appear one by one; not all at once
+scrim,dark layer behind the popup; dim the background; grey out the page
+layout shift,page jumps while loading; things move when the picture loads; button moved when I wanted to tap
+safe area insets,space for the camera; hidden behind the notch; cut off at the top or bottom of the phone
+edge-to-edge,full screen; goes under the status bar; no bars at the top and bottom
+scroll anchoring,list jumps when new messages come; stay where I was reading; keep my place
+skeleton,grey boxes while loading; fake shapes before content; loading placeholder
+stale-while-revalidate,show the old data first then update; no spinner; show saved then refresh in the background
+coyote time,forgive late taps; pressed a little too late; extra moment to react
+hitstop,freeze for a moment when it hits; pause to feel the punch; make a hit feel strong
+impact frame,flash when it hits; white flash like in anime; one special picture at the hit
+perceived latency,feels slow; make it feel faster; seems to take forever
+optimistic UI,show it right away before the server answers; like turns red instantly; pretend it worked
+graceful degradation,still works when something is broken; no internet but still usable; backup when it fails
+progressive disclosure,hide advanced options; show more button; don't show everything at once; simple first
+information scent,know what I get before I click; clear labels; where does this link go
+snap point,stops at certain heights; sheet sticks at half; clicks into place
+spring animation,bouncy; moves like a real object; natural movement
+damping,too bouncy; less bounce; stop wobbling; settle down faster
+easing curve,start slow and end fast; speeds up and slows down; not the same speed all the time
+overshoot,goes too far and comes back; little bounce at the end; passes the target
+haptic feedback,phone buzzes; vibrates when I press; feel a little tap
+press state,button changes when I press it; looks pushed; darker when touched
+affordance,looks like you can press it; people don't know it is clickable; hint how to use it
+gesture conflict,swipe and scroll fight; app does the wrong swipe; two swipes at the same time
+parallax,background moves slower; depth when scrolling; layers move differently
+crossfade,one picture fades into the next; blend between two; soft change
+reduced motion,animations make me dizzy; turn off animations; less movement
+microinteraction,small animation when I tap; cute little detail; tiny reaction
+visual hierarchy,what to look at first; most important thing is biggest; everything looks the same
+whitespace,empty room; too crowded; needs space; breathing room
+design token,same colors everywhere; saved color name; one place to change the color
+intrinsic size,as big as its content; fits the text; natural width
+aspect ratio,picture looks stretched; shape of the image; wide or tall; square or 16 by 9
+truncation,text cut off with dots; text too long; dot dot dot; doesn't fit on one line
+empty state,nothing here yet; blank screen; no results; what new users see first
+z-index,on top of another; hidden behind something; which one is in front; layers
+sticky header,title stays at the top; doesn't scroll away; header is always visible
+breakpoint,looks different on phone and computer; tablet layout; changes when the window is wider
+optical alignment,looks off center; centered but looks wrong; line up by eye
+contrast ratio,hard to read text; light grey on white; text is too faint; colors too similar
+dynamic type,bigger text; font size from phone settings; large letters for bad eyes
+focus order,tab key goes to the wrong place; order with the keyboard; blind users jump around
+root cause,why did it really happen; what is behind the problem; fix it for good not for now
+minimal repro,shortest way to make the bug happen; steps to show the problem; smallest example
+invariant,always true; a rule that never breaks; must never change
+blast radius,what else will break; how much damage; what does this touch
+non-goals,what we won't do; leave this alone; not part of the job
+acceptance criteria,when is it finished; what does done mean; checklist to say it is ready
+vacuously true,passes because there is nothing to check; test passes but tests nothing; empty so it is true
+refactor,clean up the code; tidy without changing what it does; rewrite but works the same
+scope creep,keeps getting bigger; adding more and more; just one more thing; never ends
+constraint,something we can't change; rule we must follow; limits; not allowed to
+assumption,I guessed; took it for granted; didn't check it; I thought so
+ground truth,what is really true; correct answers to compare with; the facts
+context window,how much the AI remembers; AI forgets the start of the chat; chat is too long
+few-shot example,show the AI how I want it; give samples to copy; like this please
+hallucination,AI makes things up; AI is lying; wrong but sounds sure; invented facts
+guardrail,keep the AI safe; stop it doing something bad; don't let it delete things
+dry run,try without really doing it; what would happen; practice run; preview first
+diff,what changed; compare old and new; before and after of the code
+surgical change,change as little as possible; only fix this; don't touch anything else

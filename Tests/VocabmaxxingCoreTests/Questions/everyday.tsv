@@ -1,0 +1,100 @@
+how long should saved stuff stick around before its thrown out	TTL
+two servers show different numbers for a bit then match up	eventual consistency
+tell the sender to chill because i cant keep up	backpressure
+have their server ping mine when a payment goes through	webhook
+my app keeps checking every few seconds for new messages	polling
+block someone who hits our server too many times a minute	rate limit
+user is logged in but should they see this page	authorization
+stop people typing sneaky code into my form from doing damage	sanitize
+save all changes together or none of them if one fails	transaction
+search on a big table is slow, need a lookup shortcut	database index
+stop hammering a service thats down and give it a break	circuit breaker
+i only see evidence that agrees with what i already think	confirmation bias
+keep watching a bad movie because i already paid for it	sunk cost
+looking only at rich dropouts and thinking quitting school works	survivorship bias
+first price they said made everything else seem cheap	anchoring
+ice cream sales and drownings both go up but not connected	correlation
+dont assume they were being mean, probably just forgot	Hanlon's razor
+they act like there are only two options but there arent	false dilemma
+twisting what i said into something dumb so its easy to attack	straw man
+two requests at once and whoever wins changes the result	race condition
+my click handler still sees the old number	stale closure
+pressing the pay button twice should only charge once	idempotent
+wait until user stops typing before searching	debounce / throttle
+it worked last week and now the update broke it	regression
+bug disappears as soon as i add print statements to find it	heisenbug
+loop runs one time too many	off-by-one
+test fails sometimes and passes when i rerun it	flaky test
+passing the same data down through five components that dont care	prop drilling
+quick hack now that we will have to pay for later	technical debt
+lots of copy paste setup code just to get started	boilerplate
+loading spinner and error and data all true at the same time	impossible state
+function that always gives the same answer and touches nothing else	pure function
+say something in as few words as possible without losing anything	concise|succinct
+could be read two different ways	ambiguous
+something that only lasts a moment	ephemeral
+finding something great by total accident	serendipity
+its literally everywhere you look	ubiquitous
+bouncing back fast after something bad happens	resilient
+feeling what another person is feeling	empathy
+someone who checks every tiny detail really carefully	meticulous
+earning interest on top of my interest	compound interest
+lots of sales but no money in the bank when bills hit	cash flow
+how much of each dollar we actually get to keep	profit margin
+how quickly can i sell this and get actual money	liquidity
+my car is worth less every year	depreciation
+dont put all your eggs in one basket with investing	diversification
+percent of people who cancel their subscription each month	churn
+buying in bulk makes each one cheaper to produce	economies of scale
+scrolling feels choppy and stuttery	jank
+how long until someone can actually tap things after opening	TTI
+long list only draws the rows you can see	virtualization
+remember the answer so we dont calculate it again	memoization
+app keeps using more and more ram until it crashes	memory leak
+the one slow step holding everything else back	bottleneck
+get the next screen data before they even tap	prefetching
+remove unused code from the final build	tree shaking
+database gets hit once for every item in the list	N+1 query
+how slow is it for the unluckiest five percent of users	p95
+only download that part of the app when someone opens it	lazy loading|code splitting
+email link that opens that exact product inside the app	deep link
+push a fix to users without waiting for app store review	OTA update
+phone says app isnt responding, wait or close	ANR
+crash report is just random numbers, need the actual function names	symbolication
+music app keeps playing in background with a notification showing	foreground service
+came back to the app later and it had restarted	process death
+run animation code off the javascript thread	worklet
+turn a new thing on for some users without releasing again	feature flag|kill switch
+give the update to five percent first then more	staged rollout|canary release
+new release is broken, go back to the old one	rollback
+big red button to instantly disable a broken feature	kill switch|feature flag
+quick check that the app even opens and basics work	smoke test
+robot that taps through the whole app like a real person	end-to-end test
+fake version of the payment service for testing	mock
+when the user does everything right and nothing goes wrong	happy path
+make the tap area bigger than the tiny icon	hit slop
+pull past the top of a list and it stretches and resists	rubber-banding
+photo grows from the grid into the full screen page	shared element transition
+cards appear one by one instead of all at once	stagger
+dark see through background behind a popup	scrim
+page jumps when an image loads and i tap wrong thing	layout shift
+my header is hidden under the iphone notch	safe area insets
+grey boxes that shimmer while the page is loading	skeleton
+like button turns red instantly before the server answers	optimistic UI
+you can still jump a split second after running off the ledge	coyote time
+game freezes for a tiny moment when your sword hits	hitstop
+phone does a little buzz when you press something	haptic feedback
+background moves slower than the front when scrolling	parallax
+animation goes a bit too far then comes back	overshoot|spring animation
+some people get dizzy from animations, respect their phone setting	reduced motion
+what to show when the inbox has nothing in it	empty state
+popup is hiding behind other stuff	z-index
+ai confidently made up a fact that isnt real	hallucination
+how much can i paste into the chatbot before it forgets	context window
+show the ai a couple examples of what i want	few-shot example
+clean up messy code without changing what it does	refactor
+project keeps getting bigger because people keep adding things	scope creep
+smallest possible steps to make the bug happen again	minimal repro
+show me what the script would delete without actually deleting	dry run
+if i change this what else might break	blast radius
+checklist that says when the task is finished	acceptance criteria

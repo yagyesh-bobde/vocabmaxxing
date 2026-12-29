@@ -9,12 +9,41 @@ final class AppController: NSObject, NSApplicationDelegate {
     private lazy var editor = EditorWindowController(library: library) { [weak self] in self?.wordsChanged() }
     private let island = Island()
     private let pop = Pop.makeSound()
+    private let finder = Finder()
+    private let hotkey = Hotkey()
     private var timer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make()
         statusItem.refresh()
         restartTimer()
+        hotkey.onPress = { [weak self] in self?.toggleSearch() }
+        hotkey.use(settings.searchShortcut)
+    }
+
+    // MARK: Search
+
+    func toggleSearch() {
+        if island.isInUse { return island.close() }
+        wordsChanged()
+        finder.read(library.topics)
+        let search = SearchView(finder: finder)
+        search.onEditWords = { [weak self] in self?.editWords() }
+        island.open(search)
+    }
+
+    func pickSearchShortcut() {
+        let view = ShortcutView(now: settings.searchShortcut)
+        hotkey.use(nil) // so the current keys can be pressed too
+        view.onPick = { [weak self] shortcut in
+            guard let self, self.hotkey.use(shortcut) else { return false }
+            self.settings.searchShortcut = shortcut
+            return true
+        }
+        island.open(view) { [weak self] in
+            guard let self else { return }
+            self.hotkey.use(self.settings.searchShortcut)
+        }
     }
 
     // MARK: Words
@@ -48,7 +77,8 @@ final class AppController: NSObject, NSApplicationDelegate {
 
     /// Shows the current word in the island, with a sound if that is on.
     func popUp() {
-        guard settings.popupSeconds > 0, let entry = library.current else { return }
+        // A search the user has open is more important than the next word.
+        guard settings.popupSeconds > 0, !island.isInUse, let entry = library.current else { return }
         island.show(entry.word, topic: entry.topic, for: settings.popupSeconds)
         guard !settings.silent else { return }
         pop?.stop() // restart it if the last pop is still playing
