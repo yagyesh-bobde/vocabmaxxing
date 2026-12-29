@@ -1,5 +1,5 @@
 import AppKit
-import RightWordCore
+import VocabmaxxingCore
 
 /// A black shape that grows out of the notch, shows a word, then shrinks back.
 /// On a screen without a notch it grows out of the top edge instead.

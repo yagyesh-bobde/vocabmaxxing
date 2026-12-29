@@ -1,5 +1,5 @@
 import XCTest
-@testable import RightWordCore
+@testable import VocabmaxxingCore
 
 final class DeckTests: XCTestCase {
     private func cards(_ count: Int, important: Int = 0, prefix: String = "w") -> [Deck.Card] {

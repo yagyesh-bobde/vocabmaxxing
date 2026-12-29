@@ -1,5 +1,5 @@
 import AppKit
-import RightWordCore
+import VocabmaxxingCore
 import ServiceManagement
 
 /// The text in the menu bar and the menu under it.
@@ -22,9 +22,9 @@ final class StatusItem: NSObject, NSMenuDelegate {
         guard let button = item.button else { return }
         guard let word = library.current?.word else {
             button.image = nil
-            button.title = "Right Word"
+            button.title = "Vocabmaxxing"
             button.toolTip = "No words are switched on"
-            button.setAccessibilityLabel("Right Word, no words are switched on")
+            button.setAccessibilityLabel("Vocabmaxxing, no words are switched on")
             return
         }
         button.title = settings.wordOnly ? word.term : ""
@@ -74,7 +74,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
         }
         add("Launch at Login", to: menu, on: SMAppService.mainApp.status == .enabled) { _ in LoginItem.toggle() }
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Right Word", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit Vocabmaxxing", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     }
 
     private func addTopics(to menu: NSMenu) {

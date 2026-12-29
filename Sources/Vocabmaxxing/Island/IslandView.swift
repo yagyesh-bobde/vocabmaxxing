@@ -1,5 +1,5 @@
 import AppKit
-import RightWordCore
+import VocabmaxxingCore
 
 final class IslandView: NSView {
     var onHover: ((Bool) -> Void)?

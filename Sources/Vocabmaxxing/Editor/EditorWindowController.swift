@@ -1,5 +1,5 @@
 import AppKit
-import RightWordCore
+import VocabmaxxingCore
 
 /// The Edit Words window: topics on the left, a table of words on the right. Every change saves right away.
 final class EditorWindowController: NSWindowController, NSWindowDelegate {

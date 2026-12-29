@@ -1,8 +1,8 @@
-# Right Word
+# Vocabmaxxing
 
 The right word makes a better prompt. "Make the sheet *interruptible*" gets you further than "make it feel nicer", but only if you know the word.
 
-Right Word is a tiny Mac app that teaches you those words while you work. It shows a word and its meaning in your menu bar. Every 20 minutes a new word pops out of the notch, stays for 5 seconds, then slides back.
+Vocabmaxxing is a tiny Mac app that teaches you those words while you work. It shows a word and its meaning in your menu bar. Every 20 minutes a new word pops out of the notch, stays for 5 seconds, then slides back.
 
 ![A word popping out of the top of the screen](docs/popup.gif)
 
@@ -17,8 +17,8 @@ It comes with 230 words for saying exactly what you want, to AI tools and to peo
 You need macOS 13 or newer and Apple's command line tools. If you don't have the tools, run `xcode-select --install` first.
 
 ```sh
-git clone https://github.com/yagyesh-bobde/right-word.git
-cd right-word
+git clone https://github.com/yagyesh-bobde/vocabmaxxing.git
+cd vocabmaxxing
 ./scripts/install.sh
 ```
 
@@ -66,7 +66,7 @@ Changes save by themselves. <kbd>⌘Z</kbd> undoes changes to words.
 Each topic is one CSV file, so you can also use Numbers, Excel, Google Sheets or a text editor. **Show Files** opens the folder:
 
 ```
-~/Library/Application Support/Right Word/Topics/
+~/Library/Application Support/Vocabmaxxing/Topics/
 ```
 
 ```csv
@@ -96,18 +96,18 @@ Every word is shown before the list is shuffled again. Words marked **Repeat** c
 
 ```sh
 swift test            # run the tests (needs Xcode)
-./scripts/build.sh    # build "build/Right Word.app" without installing it
+./scripts/build.sh    # build "build/Vocabmaxxing.app" without installing it
 ```
 
 ```
-Sources/RightWordCore/   words, CSV files and shuffling, with no UI
-Sources/RightWord/       the app
+Sources/VocabmaxxingCore/   words, CSV files and shuffling, with no UI
+Sources/Vocabmaxxing/       the app
   Island/               the popup
   Menu/                 the menu bar text and menu
   Editor/               the Edit Words window
   Design.swift          colors, fonts and shapes
 Resources/Topics/       the words that come with the app
-Tests/                  tests for RightWordCore and the included words
+Tests/                  tests for VocabmaxxingCore and the included words
 scripts/                build, install, uninstall and the pop sound
 ```
 

@@ -1,5 +1,5 @@
 import XCTest
-@testable import RightWordCore
+@testable import VocabmaxxingCore
 
 final class CSVTests: XCTestCase {
     func testRoundTripKeepsSpecialCharacters() {

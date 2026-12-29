@@ -14,7 +14,7 @@ enum MainMenu {
 
         let app = NSMenu()
         app.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        app.addItem(withTitle: "Quit Right Word", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        app.addItem(withTitle: "Quit Vocabmaxxing", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
         let main = NSMenu()
         for menu in [app, edit] {

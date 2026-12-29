@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "RightWord",
+    name: "Vocabmaxxing",
     platforms: [.macOS(.v13)],
     targets: [
         // Words, CSV files and shuffling. No UI, so it is easy to test.
-        .target(name: "RightWordCore"),
-        .executableTarget(name: "RightWord", dependencies: ["RightWordCore"]),
-        .testTarget(name: "RightWordCoreTests", dependencies: ["RightWordCore"]),
+        .target(name: "VocabmaxxingCore"),
+        .executableTarget(name: "Vocabmaxxing", dependencies: ["VocabmaxxingCore"]),
+        .testTarget(name: "VocabmaxxingCoreTests", dependencies: ["VocabmaxxingCore"]),
     ]
 )
