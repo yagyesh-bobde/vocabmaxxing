@@ -76,12 +76,16 @@ public final class WordSearch {
             topic.words.compactMap { word -> Entry? in
                 // The same word can be in two topics. Show it once, unless it means something else there.
                 guard seen.insert("\(word.term)\t\(word.meaning)".lowercased()).inserted else { return nil }
-                let fields = [(word.term, 1.0), (word.meaning, 1), (word.short, 0.9), (word.example, 0.4),
-                              (hints[word.term.lowercased()] ?? "", 0.9)]
+                let fields: [(text: String, weight: Double)] = [
+                    (word.term, 1), (word.meaning, 1), (word.short, 0.9), (word.example, 0.4),
+                    (hints[word.term.lowercased()] ?? "", 0.9),
+                ]
+                var tokens: [(place: Int, weight: Double)] = []
+                for field in fields {
+                    for text in Self.useful(Self.words(in: field.text)) { tokens.append((place(text), field.weight)) }
+                }
                 return Entry(match: Match(topic: topic.name, word: word), term: Self.words(in: word.term).joined(separator: " "),
-                             tokens: fields.flatMap { text, weight in
-                                 Self.useful(Self.words(in: text)).map { (place($0), weight) }
-                             },
+                             tokens: tokens,
                              texts: Array(Set([word.meaning, word.short].filter { !$0.isEmpty })))
             }
         }
@@ -101,7 +105,7 @@ public final class WordSearch {
         let all = Self.words(in: question)
         let typed = all.joined(separator: " ")
         guard !typed.isEmpty else { return [] }
-        let asked = Self.useful(all).map { text in
+        let asked = Self.useful(all).map { text -> (weight: Double, known: Bool, closeness: [Double]) in
             let stem = Self.stem(text), vector = vector(text)
             let rarity = log(1 + Double(entries.count) / Double(1 + counts[stem, default: 0]))
             return (weight: min(rarity, Self.rarest), known: !vector.isEmpty,
