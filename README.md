@@ -18,9 +18,11 @@ It comes with 230 words for saying exactly what you want, to AI tools and to peo
 
 You need macOS 13 or newer, on an Apple or Intel Mac.
 
-1. [Download Vocabmaxxing.zip](https://github.com/yagyesh-bobde/vocabmaxxing/releases/latest/download/Vocabmaxxing.zip) and open it.
-2. Drag Vocabmaxxing to your Applications folder.
+1. [Download Vocabmaxxing.dmg](https://github.com/yagyesh-bobde/vocabmaxxing/releases/latest/download/Vocabmaxxing.dmg) and open it.
+2. Drag Vocabmaxxing onto the Applications folder next to it.
 3. Open it, then look for a word in your menu bar.
+
+Prefer a zip? [Download Vocabmaxxing.zip](https://github.com/yagyesh-bobde/vocabmaxxing/releases/latest/download/Vocabmaxxing.zip) instead.
 
 The app is signed and checked by Apple. To update, download it again and replace the old one. Your words and settings stay.
 

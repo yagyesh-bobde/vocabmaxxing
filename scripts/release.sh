@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Makes "build/Vocabmaxxing.zip": works on Apple and Intel Macs, signed, and checked by Apple.
+# Makes "build/Vocabmaxxing.zip" and "build/Vocabmaxxing.dmg": they work on Apple and Intel Macs, signed, and checked by Apple.
 # Needs a "Developer ID Application" certificate and a saved notarytool login:
 #   xcrun notarytool store-credentials vocabmaxxing
 set -e
@@ -20,3 +20,4 @@ rm "$zip"
 ditto -c -k --norsrc --keepParent "$app" "$zip"
 spctl --assess --type execute --verbose "$app"
 echo "Made $zip ($(($(stat -f %z "$zip") / 1024)) KB)"
+./scripts/dmg.sh
