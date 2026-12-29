@@ -1,4 +1,4 @@
-import DevWordsCore
+import RightWordCore
 import Foundation
 
 /// The topics on disk, plus which word is showing now.
@@ -23,7 +23,7 @@ final class WordLibrary {
         self.settings = settings
         deck = Deck(order: settings.order, position: settings.position)
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        store = TopicStore(folder: support.appendingPathComponent("Dev Words/Topics"))
+        store = TopicStore(folder: support.appendingPathComponent("Right Word/Topics"))
 
         if let starters = Bundle.main.resourceURL?.appendingPathComponent("Topics") {
             let before = settings.givenStarters

@@ -1,5 +1,5 @@
 import XCTest
-@testable import DevWordsCore
+@testable import RightWordCore
 
 final class TopicStoreTests: XCTestCase {
     private var root: URL!

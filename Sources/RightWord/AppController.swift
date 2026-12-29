@@ -1,5 +1,5 @@
 import AppKit
-import DevWordsCore
+import RightWordCore
 
 /// Connects the pieces: a timer picks the next word, the menu bar and the island show it.
 final class AppController: NSObject, NSApplicationDelegate {

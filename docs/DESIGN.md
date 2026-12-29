@@ -2,7 +2,7 @@
 
 The look mixes two apps. The calm, dark structure is inspired by Codex. The glossy blue pill is inspired by HeyClicky. Only general style values were studied; no code, logos or artwork were copied.
 
-All values live in `Sources/DevWords/Design.swift`.
+All values live in `Sources/RightWord/Design.swift`.
 
 | Part | Rule |
 |---|---|

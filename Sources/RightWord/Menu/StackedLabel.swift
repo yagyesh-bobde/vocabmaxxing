@@ -1,5 +1,5 @@
 import AppKit
-import DevWordsCore
+import RightWordCore
 
 /// The word above a few words of meaning. One line would be too wide to fit beside the notch.
 enum StackedLabel {

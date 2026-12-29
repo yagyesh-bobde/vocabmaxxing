@@ -1,5 +1,5 @@
 import AppKit
-import DevWordsCore
+import RightWordCore
 
 final class IslandView: NSView {
     var onHover: ((Bool) -> Void)?

@@ -1,5 +1,5 @@
 import AppKit
-import DevWordsCore
+import RightWordCore
 
 /// The words of one topic as an editable table.
 final class WordTableController: NSViewController, NSTableViewDataSource, NSTableViewDelegate, NSSearchFieldDelegate {

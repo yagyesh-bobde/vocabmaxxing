@@ -1,5 +1,5 @@
 import AppKit
-import DevWordsCore
+import RightWordCore
 
 /// The sidebar. The checkbox decides if a topic's words are shown. Double-click a name to change it.
 final class TopicListController: NSViewController, NSTableViewDataSource, NSTableViewDelegate, NSTextFieldDelegate {
