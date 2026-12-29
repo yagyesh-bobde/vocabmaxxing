@@ -10,7 +10,7 @@ Vocabmaxxing is a tiny Mac app that teaches you those words while you work. It s
 
 It comes with 230 words for saying exactly what you want, to AI tools and to people. They cover working with AI, design, code, clear thinking, money and everyday language. Each one has an example you can copy into a prompt. You can add your own topics and words for anything else.
 
-- **Small.** The app takes about 200 to 350 KB of disk space, with no dependencies.
+- **Small.** The download is about 300 KB and the app is under 1 MB, with no dependencies.
 - **Quiet.** It uses almost no CPU while it waits.
 - **Private.** It never uses the network. Your words are plain files on your Mac.
 
