@@ -73,7 +73,7 @@ public final class WordSearch {
             return vocabulary.count - 1
         }
         entries = topics.flatMap { topic in
-            topic.words.compactMap { word in
+            topic.words.compactMap { word -> Entry? in
                 // The same word can be in two topics. Show it once, unless it means something else there.
                 guard seen.insert("\(word.term)\t\(word.meaning)".lowercased()).inserted else { return nil }
                 let fields = [(word.term, 1.0), (word.meaning, 1), (word.short, 0.9), (word.example, 0.4),
