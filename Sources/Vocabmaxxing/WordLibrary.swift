@@ -22,6 +22,10 @@ final class WordLibrary {
     init(settings: Settings) {
         self.settings = settings
         deck = Deck(order: settings.order, position: settings.position)
+        if settings.hasOldOrder {
+            deck.forgetUpcoming()
+            settings.hasOldOrder = false
+        }
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         store = TopicStore(folder: support.appendingPathComponent("Vocabmaxxing/Topics"))
 

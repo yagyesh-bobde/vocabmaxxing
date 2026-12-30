@@ -1,5 +1,6 @@
-/// Decides which word comes next. Every word is shown before a new deck is shuffled.
-/// Important words come in small groups, and each group is shown a few times before the next one starts.
+/// Decides which word comes next. Every word is shown before a new deck is dealt.
+/// A deck has two rounds: important words are in both, the others are split between them.
+/// A word that was just shown rests for at least half a round, so it comes back after a long break.
 public struct Deck: Equatable {
     public struct Card: Equatable {
         public let id: String
@@ -11,8 +12,7 @@ public struct Deck: Equatable {
         }
     }
 
-    public static let repeats = 3
-    public static let groupSize = 8
+    public static let repeats = 2
     static let history = 200
 
     /// Card ids: what was shown, the current one, and what comes next.
@@ -35,13 +35,18 @@ public struct Deck: Equatable {
             if position >= order.count {
                 let shown = order.suffix(Self.history)
                 position = shown.count
-                order = shown + Self.deal(cards, after: last)
+                order = shown + Self.deal(cards, after: order)
             }
         } while order[position] == last && cards.count > 1
     }
 
     public mutating func back() {
         if canGoBack { position -= 1 }
+    }
+
+    /// Drops the words still to come, so the next `sync` plans them again.
+    public mutating func forgetUpcoming() {
+        order = Array(order.prefix(position + 1))
     }
 
     /// Call after words were added, removed or switched on and off. Keeps the current word when it still exists.
@@ -51,7 +56,7 @@ public struct Deck: Equatable {
         order = shown + order.dropFirst(position).filter(valid.contains)
         position = shown.count
         guard position < order.count else {
-            order += Self.deal(cards, after: order.last)
+            order += Self.deal(cards, after: order)
             if position >= order.count { position = max(order.count - 1, 0) }
             return
         }
@@ -62,19 +67,40 @@ public struct Deck: Equatable {
         }
     }
 
-    static func deal(_ cards: [Card], after last: String?) -> [String] {
-        let important = cards.filter(\.important).map(\.id).shuffled()
+    /// `shown` is every word so far, the latest one last.
+    static func deal(_ cards: [Card], after shown: [String]) -> [String] {
+        let important = cards.filter(\.important).map(\.id)
+        let lastShown = positions(in: shown)
+        // The words that were not shown for the longest time go into the first round.
         let others = cards.filter { !$0.important }.map(\.id).shuffled()
-        let rounds = max((important.count + groupSize - 1) / groupSize * repeats, 1)
-        var deck: [String] = []
-        for round in 0..<rounds {
-            let start = min(round / repeats * groupSize, important.count)
-            let group = important[start..<min(start + groupSize, important.count)]
-            let filler = others[(others.count * round / rounds)..<(others.count * (round + 1) / rounds)]
-            var next = (group + filler).shuffled()
-            if next.count > 1, next.first == deck.last ?? last { next.swapAt(0, next.count - 1) }
-            deck += next
+            .sorted { (lastShown[$0] ?? -1) < (lastShown[$1] ?? -1) }
+        guard !important.isEmpty else { return round(others, after: shown) }
+        let half = others.count / 2
+        let first = round(important + others[..<half], after: shown)
+        return first + round(important + others[half...], after: shown + first)
+    }
+
+    /// Mixes the words, but holds back the ones shown a short time ago.
+    private static func round(_ ids: [String], after shown: [String]) -> [String] {
+        let rest = ids.count / 2
+        let lastShown = positions(in: shown)
+        func readyAt(_ id: String) -> Int { lastShown[id].map { $0 + rest + 1 } ?? 0 }
+
+        var ready = ids.filter { readyAt($0) <= shown.count }
+        var resting = ids.filter { readyAt($0) > shown.count }.sorted { readyAt($0) > readyAt($1) }
+        var result: [String] = []
+        while result.count < ids.count {
+            while let next = resting.last, ready.isEmpty || readyAt(next) <= shown.count + result.count {
+                ready.append(next)
+                resting.removeLast()
+            }
+            ready.swapAt(Int.random(in: 0..<ready.count), ready.count - 1)
+            result.append(ready.removeLast())
         }
-        return deck
+        return result
+    }
+
+    private static func positions(in shown: [String]) -> [String: Int] {
+        Dictionary(zip(shown, shown.indices), uniquingKeysWith: { $1 })
     }
 }
