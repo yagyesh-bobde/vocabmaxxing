@@ -9,7 +9,7 @@ final class DeckTests: XCTestCase {
     func testEveryWordAppearsAndImportantOnesRepeat() {
         for important in [0, 1, 8, 9, 40, 100] {
             let all = cards(100, important: important)
-            let counts = Dictionary(Deck.deal(all, after: nil).map { ($0, 1) }, uniquingKeysWith: +)
+            let counts = Dictionary(Deck.deal(all, after: []).map { ($0, 1) }, uniquingKeysWith: +)
             for card in all { XCTAssertEqual(counts[card.id], card.important ? Deck.repeats : 1) }
         }
     }
@@ -25,6 +25,42 @@ final class DeckTests: XCTestCase {
                 XCTAssertNotEqual(deck.current, last)
             }
             XCTAssertLessThan(deck.order.count, 1_000)
+        }
+    }
+
+    /// 68 of 185 words marked Repeat used to bring the same word back after 2 to 24 others.
+    func testAWordRestsBeforeItComesBack() {
+        for (count, important) in [(185, 68), (185, 0), (185, 185), (100, 1), (20, 5), (600, 200)] {
+            let all = cards(count, important: important)
+            let round = important == 0 ? count : important + (count - important) / 2
+            var deck = Deck()
+            deck.sync(all)
+            var lastShown: [String: Int] = [:]
+            for turn in 0..<3_000 {
+                let word = deck.current!
+                if let before = lastShown[word] {
+                    XCTAssertGreaterThan(turn - before, round / 2, "\(count) words, \(important) marked")
+                }
+                lastShown[word] = turn
+                deck.advance(all)
+            }
+            XCTAssertEqual(lastShown.count, count)
+        }
+    }
+
+    func testForgettingWhatIsNextShowsUnseenWordsFirst() {
+        let all = cards(50, important: 20)
+        var deck = Deck()
+        deck.sync(all)
+        for _ in 0..<20 { deck.advance(all) }
+        let current = deck.current
+        deck.forgetUpcoming()
+        let seen = Set(deck.order)
+        deck.sync(all)
+        XCTAssertEqual(deck.current, current)
+        for _ in 0..<(50 - seen.count) {
+            deck.advance(all)
+            XCTAssertFalse(seen.contains(deck.current!))
         }
     }
 

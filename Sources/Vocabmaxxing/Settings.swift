@@ -59,6 +59,12 @@ final class Settings {
         set { store.set(newValue, forKey: "deckPosition") }
     }
 
+    /// True when the saved words were planned by version 1.1 or older, which showed the same words close together.
+    var hasOldOrder: Bool {
+        get { !store.bool(forKey: "spreadOut") }
+        set { store.set(!newValue, forKey: "spreadOut") }
+    }
+
     private func positive(_ key: String) -> Double? {
         let value = store.double(forKey: key)
         return value > 0 ? value : nil
