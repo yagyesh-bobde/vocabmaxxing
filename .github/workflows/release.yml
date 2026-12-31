@@ -28,7 +28,7 @@ jobs:
             echo "new=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.version.outputs.new
-        run: swift test
+        run: swift test -c release -Xswiftc -enable-testing --scratch-path .build/tests
       - name: Unlock the signing certificate
         if: steps.version.outputs.new
         env:
