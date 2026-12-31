@@ -19,6 +19,11 @@ enum SameMeaning {
         fix repair solve
         undo revert reverse rollback
         old stale outdated
+        old retro vintage classic
+        look style aesthetic
+        cartoon toon
+        light lighting lit
+        colour color
         new fresh latest
         login signin password authentication
         allowed permission access authorization
@@ -52,6 +57,7 @@ enum SameMeaning {
         safe secure protect
         guess assume assumption
         many lots multiple
+        maths math
         easy simple basic
         part piece component
         link url
@@ -74,9 +80,8 @@ enum SameMeaning {
         return numbers
     }()
 
-    /// Takes words that went through `WordSearch.stem`.
-    static func has(_ a: String, _ b: String) -> Bool {
-        guard let first = numbers[a], let second = numbers[b] else { return false }
-        return !first.isDisjoint(with: second)
+    /// Every stem that means the same as this one. Takes and gives words that went through `WordSearch.stem`.
+    static func stems(like stem: String) -> Set<String> {
+        (numbers[stem] ?? []).reduce(into: []) { $0.formUnion(groups[$1]) }
     }
 }

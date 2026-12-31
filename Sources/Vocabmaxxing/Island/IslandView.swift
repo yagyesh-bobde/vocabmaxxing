@@ -28,13 +28,13 @@ final class IslandView: NSView {
 
     var currentShape: CGPath? { shape.presentation()?.path ?? shape.path }
 
-    /// A word with its topic, meaning and example.
-    convenience init(word: Word, topic: String, screen: NSScreen) {
+    /// A word with its topic, meaning, picture and example.
+    convenience init(word: Word, topic: String, picture: Extras.Picture?, seen: SeenButton, screen: NSScreen) {
         let term = Self.label(word.term, Design.Font.headword, Design.Color.text, lines: 2)
         let meaning = Self.label(word.meaning, Design.Font.body, Design.Color.text.withAlphaComponent(0.86), lines: 5)
         let natural = max(term.intrinsicContentSize.width, meaning.intrinsicContentSize.width,
                           (word.example as NSString).size(withAttributes: [.font: Design.Font.small]).width + 60)
-        let width = ceil(min(max(natural, 300), 372))
+        let width = picture != nil ? 372 : ceil(min(max(natural, 300), 372))
         func height(_ label: NSTextField) -> CGFloat {
             ceil(label.sizeThatFits(NSSize(width: width, height: .greatestFiniteMagnitude)).height)
         }
@@ -44,12 +44,17 @@ final class IslandView: NSView {
         ])
 
         // Each row with the gap above it. Meaning and example are optional.
-        let tag = TagView(topic, maxWidth: width)
+        let tag = TagView(topic, maxWidth: width - seen.frame.width - 8)
+        let head = NSView(frame: NSRect(x: 0, y: 0, width: width, height: tag.frame.height))
+        seen.setFrameOrigin(NSPoint(x: width - seen.frame.width, y: 0))
+        head.addSubview(tag)
+        head.addSubview(seen)
         term.frame.size = NSSize(width: width + 2, height: height(term))
         meaning.frame.size = NSSize(width: width + 2, height: height(meaning))
-        var layout: [(view: NSView, gap: CGFloat)] = [(tag, 0), (term, 8)]
+        var layout: [(view: NSView, gap: CGFloat)] = [(head, 0), (term, 8)]
         if !word.meaning.isEmpty { layout.append((meaning, 3)) }
-        if !word.example.isEmpty { layout.append((ExampleBox(word.example, width: width), 14)) }
+        if let picture { layout.append((PictureView(picture, term: word.term, width: width), 12)) }
+        if !word.example.isEmpty { layout.append((ExampleBox(word.example, width: width), picture == nil ? 14 : 10)) }
         self.init(layout, width: width, inset: 18, screen: screen)
         let body = NSRect(x: Self.margin, y: Self.margin, width: opened.width, height: opened.height)
         addTrackingArea(NSTrackingArea(rect: body, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
@@ -201,7 +206,7 @@ final class IslandView: NSView {
         group.duration = duration
         group.beginTime = CACurrentMediaTime() + delay
         group.fillMode = .backwards
-        group.timingFunction = CAMediaTimingFunction(controlPoints: 0.23, 1, 0.32, 1)
+        group.timingFunction = Design.easeOut
         row.layer?.add(group, forKey: "fade")
     }
 

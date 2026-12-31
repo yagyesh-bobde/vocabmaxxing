@@ -27,6 +27,10 @@ cp Resources/Info.plist "$raw/Contents/"
 cp Resources/AppIcon.icns "$raw/Contents/Resources/"
 
 cp "Resources/Everyday words.csv" "$raw/Contents/Resources/EverydayWords.csv"
+cp Resources/Families.csv Resources/Pictures.csv "$raw/Contents/Resources/"
+cp "Resources/Topic groups.csv" "$raw/Contents/Resources/TopicGroups.csv"
+cp "Resources/First words.txt" "$raw/Contents/Resources/FirstWords.txt"
+cp -R Resources/Pictures "$raw/Contents/Resources/"
 
 # One file for all topics: many small files take more space on disk.
 topics="$raw/Contents/Resources/Topics.plist"

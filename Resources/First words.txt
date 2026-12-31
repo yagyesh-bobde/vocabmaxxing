@@ -1,0 +1,230 @@
+Backend and data	liveness
+Backend and data	deadlock freedom
+Backend and data	linearizability
+Backend and data	cache invalidation
+Backend and data	ttl
+Backend and data	eventual consistency
+Backend and data	backpressure
+Backend and data	api contract
+Backend and data	payload
+Backend and data	pagination cursor
+Backend and data	webhook
+Backend and data	polling
+Backend and data	rate limit
+Backend and data	authentication
+Backend and data	authorization
+Backend and data	least privilege
+Backend and data	sanitize
+Backend and data	encryption at rest
+Backend and data	schema migration
+Backend and data	backward compatible
+Backend and data	transaction
+Backend and data	database index
+Backend and data	denormalize
+Backend and data	dead letter queue
+Backend and data	circuit breaker
+Clear thinking	confirmation bias
+Clear thinking	sunk cost
+Clear thinking	opportunity cost
+Clear thinking	first principles
+Clear thinking	second-order effect
+Clear thinking	survivorship bias
+Clear thinking	anchoring
+Clear thinking	correlation
+Clear thinking	occam's razor
+Clear thinking	hanlon's razor
+Clear thinking	base rate
+Clear thinking	false dilemma
+Clear thinking	straw man
+Clear thinking	steel man
+Clear thinking	trade-off
+Code and bugs	race condition
+Code and bugs	stale closure
+Code and bugs	idempotent
+Code and bugs	single source of truth
+Code and bugs	debounce / throttle
+Code and bugs	exponential backoff + jitter
+Code and bugs	regression
+Code and bugs	edge case
+Code and bugs	heisenbug
+Code and bugs	off-by-one
+Code and bugs	flaky test
+Code and bugs	deadlock
+Code and bugs	mutex
+Code and bugs	atomic
+Code and bugs	side effect
+Code and bugs	pure function
+Code and bugs	derived state
+Code and bugs	immutability
+Code and bugs	state machine
+Code and bugs	impossible state
+Code and bugs	hydration
+Code and bugs	cancellation
+Code and bugs	unmount
+Code and bugs	fail fast
+Code and bugs	null safety
+Code and bugs	separation of concerns
+Code and bugs	coupling
+Code and bugs	cohesion
+Code and bugs	abstraction
+Code and bugs	boilerplate
+Code and bugs	technical debt
+Code and bugs	dependency injection
+Code and bugs	composition
+Code and bugs	prop drilling
+Code and bugs	controlled input
+Code and bugs	discriminated union
+Code and bugs	type narrowing
+Code and bugs	exhaustive check
+Everyday vocabulary	concise
+Everyday vocabulary	nuance
+Everyday vocabulary	candid
+Everyday vocabulary	ambiguous
+Everyday vocabulary	pragmatic
+Everyday vocabulary	tangible
+Everyday vocabulary	mitigate
+Everyday vocabulary	resilient
+Everyday vocabulary	meticulous
+Everyday vocabulary	ubiquitous
+Everyday vocabulary	ephemeral
+Everyday vocabulary	serendipity
+Everyday vocabulary	reciprocate
+Everyday vocabulary	succinct
+Everyday vocabulary	empathy
+Money and business	compound interest
+Money and business	cash flow
+Money and business	revenue
+Money and business	profit margin
+Money and business	liquidity
+Money and business	asset
+Money and business	liability
+Money and business	depreciation
+Money and business	inflation
+Money and business	diversification
+Money and business	break-even
+Money and business	churn
+Money and business	leverage
+Money and business	due diligence
+Money and business	economies of scale
+Performance	frame budget
+Performance	tti
+Performance	cold / warm start
+Performance	referential stability
+Performance	overdraw
+Performance	jank
+Performance	virtualization
+Performance	memoization
+Performance	re-render
+Performance	memory leak
+Performance	bottleneck
+Performance	profiling
+Performance	latency
+Performance	throughput
+Performance	p95
+Performance	lazy loading
+Performance	prefetching
+Performance	code splitting
+Performance	tree shaking
+Performance	batching
+Performance	main thread
+Performance	garbage collection
+Performance	hot path
+Performance	big o
+Performance	n+1 query
+React Native	cell recycling
+React Native	worklet
+React Native	process death
+React Native	memory pressure
+React Native	deep link
+React Native	navigation stack
+React Native	native module
+React Native	jsi
+React Native	fabric
+React Native	hermes
+React Native	ota update
+React Native	symbolication
+React Native	anr
+React Native	foreground service
+Testing and shipping	feature flag
+Testing and shipping	staged rollout
+Testing and shipping	canary release
+Testing and shipping	rollback
+Testing and shipping	kill switch
+Testing and shipping	telemetry
+Testing and shipping	observability
+Testing and shipping	smoke test
+Testing and shipping	unit test
+Testing and shipping	integration test
+Testing and shipping	end-to-end test
+Testing and shipping	happy path
+Testing and shipping	mock
+Testing and shipping	test fixture
+Testing and shipping	assertion
+UI and motion	hit slop
+UI and motion	interruptible animation
+UI and motion	velocity handoff
+UI and motion	rubber-banding
+UI and motion	shared element transition
+UI and motion	stagger
+UI and motion	scrim
+UI and motion	layout shift
+UI and motion	safe area insets
+UI and motion	edge-to-edge
+UI and motion	scroll anchoring
+UI and motion	skeleton
+UI and motion	stale-while-revalidate
+UI and motion	coyote time
+UI and motion	hitstop
+UI and motion	impact frame
+UI and motion	perceived latency
+UI and motion	optimistic ui
+UI and motion	graceful degradation
+UI and motion	progressive disclosure
+UI and motion	information scent
+UI and motion	snap point
+UI and motion	spring animation
+UI and motion	damping
+UI and motion	easing curve
+UI and motion	overshoot
+UI and motion	haptic feedback
+UI and motion	press state
+UI and motion	affordance
+UI and motion	gesture conflict
+UI and motion	parallax
+UI and motion	crossfade
+UI and motion	reduced motion
+UI and motion	microinteraction
+UI and motion	visual hierarchy
+UI and motion	whitespace
+UI and motion	design token
+UI and motion	intrinsic size
+UI and motion	aspect ratio
+UI and motion	truncation
+UI and motion	empty state
+UI and motion	z-index
+UI and motion	sticky header
+UI and motion	breakpoint
+UI and motion	optical alignment
+UI and motion	contrast ratio
+UI and motion	dynamic type
+UI and motion	focus order
+Working with AI	root cause
+Working with AI	minimal repro
+Working with AI	invariant
+Working with AI	blast radius
+Working with AI	non-goals
+Working with AI	acceptance criteria
+Working with AI	vacuously true
+Working with AI	refactor
+Working with AI	scope creep
+Working with AI	trade-off
+Working with AI	constraint
+Working with AI	assumption
+Working with AI	ground truth
+Working with AI	context window
+Working with AI	few-shot example
+Working with AI	hallucination
+Working with AI	guardrail
+Working with AI	dry run
+Working with AI	diff
+Working with AI	surgical change

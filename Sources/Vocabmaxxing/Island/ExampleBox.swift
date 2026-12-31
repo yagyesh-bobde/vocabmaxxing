@@ -7,13 +7,13 @@ final class ExampleBox: NSView {
     private let text: String
     private let copyButton = FirstClickButton()
 
-    init(_ text: String, width: CGFloat) {
+    init(_ text: String, width: CGFloat, lines: Int = 4) {
         self.text = text
         let label = NSTextField(wrappingLabelWithString: text)
         label.font = Design.Font.small
         label.textColor = Design.Color.textSecondary
         label.isSelectable = false
-        label.maximumNumberOfLines = 4
+        label.maximumNumberOfLines = lines
         label.cell?.truncatesLastVisibleLine = true
         let labelWidth = width - Self.pad.left - Self.pad.right - Self.button - 8
         let labelHeight = ceil(label.sizeThatFits(NSSize(width: labelWidth, height: .greatestFiniteMagnitude)).height)

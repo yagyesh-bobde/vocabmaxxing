@@ -4,7 +4,7 @@ import AppKit
 enum MenuHeader {
     private static let width: CGFloat = 280
 
-    static func view(for entry: WordLibrary.Entry?) -> NSView {
+    static func view(for entry: WordLibrary.Entry?, sawEverything: Bool) -> NSView {
         let gap = NSMutableParagraphStyle()
         gap.paragraphSpacing = 4
         var lines: [NSAttributedString] = []
@@ -19,6 +19,9 @@ enum MenuHeader {
             line(entry.word.term, Design.Font.title, Design.Color.text)
             line(entry.word.meaning, Design.Font.small, Design.Color.text)
             line(entry.word.example, Design.Font.small, Design.Color.textSecondary)
+        } else if sawEverything {
+            line("You have seen every word", Design.Font.title, Design.Color.text)
+            line("Switch on another topic, or show the seen words again.", Design.Font.small, Design.Color.text)
         } else {
             line("No words to show", Design.Font.title, Design.Color.text)
             line("Switch on a topic, or add words with Edit Words.", Design.Font.small, Design.Color.text)

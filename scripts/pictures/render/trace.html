@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf8><title>render kit</title><body style="background:#000;color:#888"><pre id=log></pre>
+<script src=mesh.js></script><script src=scenes.js></script>
+<script>
+// Asks render.py for a job, traces it with trace.glsl, posts the raw light values back.
+const log=s=>{document.getElementById('log').textContent+=s+'\n'};
+const cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{powerPreference:'high-performance'});
+gl.getExtension('EXT_color_buffer_float');gl.getExtension('EXT_float_blend');gl.getExtension('OES_texture_float_linear');
+const progs={},scenes={};
+function program(src,defs,sdf,surface){
+  const fs=src.replace('//HOOK defines',defs).replace('//HOOK sdf',sdf||'').replace('//HOOK surface',surface||'');
+  if(progs[fs])return progs[fs];
+  const p=gl.createProgram();
+  for(const[t,s]of[[gl.VERTEX_SHADER,`#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`],[gl.FRAGMENT_SHADER,fs]]){
+    const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o)+fs.split('\n').slice(0,3).join('\n'));gl.attachShader(p,o)}
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  return progs[fs]=p}
+function tex(w,h,data,ifmt=gl.RGBA32F,fmt=gl.RGBA,type=gl.FLOAT,filter=gl.NEAREST,wrap=gl.CLAMP_TO_EDGE){
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,fmt,type,data);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap);return t}
+const pack=(a)=>{const n=a.length/4,h=Math.max(1,Math.ceil(n/4096)),d=new Float32Array(4096*h*4);d.set(a);return tex(4096,h,d)};
+const def={uBounces:6,uEye:[0,0,5],uAt:[0,0,0],uEyeVel:[0,0,0],uFov:35,uOrtho:0,uAperture:0,uFocus:5,uRoll:0,uFish:0,uBlades:0,uSunDir:[.5,.7,.5],uSunCol:[3,2.8,2.5],uSunSize:.03,
+ uZen:[.2,.4,.8],uHor:[.7,.8,.9],uGnd:[.3,.3,.3],uEnvK:1,uEnv:0,uClouds:0,uBg:[0,0,0,0],uSea:0,uWave:.05,uSeaAbs:1,uFog:[0,0,0,0],uFogP:[0,0,0,0],uSB:[0,0,0,1],uVel:[0,0,0],
+ uWire:0,uWireC:[1,1,1,1.5],uDiff:1,uSpec:2,uShadow:1,uFlat:0,uAmb:.35,uHemi:1,uAO:0,uShine:40,uKs:.5,uRim:0,uSmRes:.05,uSmBias:.02,uSmPcf:0,uCenter:0};
+const rad=['uFov','uRoll','uFish'];
+async function run(job){
+  const t0=performance.now(),[W,H]=job.size;
+  const key=JSON.stringify([job.scene,job.opts]);
+  if(!scenes[key]){ for(const k in scenes){const s=scenes[k];[s.tTri,s.tBvh,s.tImg,s.tCau].forEach(t=>gl.deleteTexture(t));delete scenes[k]}
+    const s=SCENES[job.scene](job.opts||{}),m=s.mesh.build();
+    s.tTri=pack(m.tri);s.tBvh=pack(m.bvh);s.n=m.count;
+    s.tImg=s.img?tex(s.img.w,s.img.h,s.img.data,gl.RGBA32F,gl.RGBA,gl.FLOAT,s.img.filter||gl.LINEAR,gl.REPEAT):tex(1,1,new Float32Array(4));
+    if(s.img&&s.img.mips){gl.bindTexture(gl.TEXTURE_2D,s.tImg);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+    s.tCau=s.cau?tex(s.cau.w,s.cau.w,s.cau.data,gl.R32F,gl.RED,gl.FLOAT,gl.LINEAR):tex(1,1,new Float32Array(1),gl.R32F,gl.RED);scenes[key]=s}
+  const s=scenes[key],src=await SRC;
+  const u={...def,...s.u,...job.u},mats=s.mats.map(m=>({...m}));
+  for(const k in job.mats||{})mats[k]={...mats[k],...job.mats[k]};
+  const M=new Float32Array(128*4);mats.forEach((m,i)=>{if(!m)return;m={c:[.8,.8,.8],type:0,rough:.6,metal:0,f0:.04,coat:0,e:[0,0,0],surf:0,ior:1.5,abs:1,cut:0,misc:0,...m};
+    M.set([...m.c,m.type,m.rough,m.metal,m.f0,m.coat,...m.e,m.surf,m.ior,m.abs,m.cut,m.misc],i*16)});
+  const X=new Float32Array(16);for(const k in{...s.x,...job.x})X[k]=({...s.x,...job.x})[k];
+  const L=new Float32Array(96),ls=job.lights||s.lights||[];ls.forEach((l,i)=>L.set([...l.p,l.r??.1,...l.c,l.cookie||0,...norm(l.d||[0,-1,0]),l.cos??-2],i*12));
+  const sdf=job.sdf===null?null:(job.sdf||s.sdf),surf=SURFACE;
+  const base=(sdf?`#define SDF\n#define STEP ${(job.step||.8).toFixed(3)}\n`:'')+(job.defs||[]).map(d=>'#define '+d+'\n').join('')+(s.cau&&!job.noCaustic?'#define CAUSTIC 1\n':'')+'#define SURFACE\n';
+  function pass(defs,n,types,spp,frames,blend){
+    const p=program(src,base+defs,sdf?SDFS[sdf]||sdf:'',surf);gl.useProgram(p);
+    const U=n=>gl.getUniformLocation(p,n);
+    for(const k in u){let v=u[k];const l=U(k);if(!l)continue;if(rad.includes(k))v*=Math.PI/180;if(k=='uSunDir')v=norm(v);
+      if(['uBounces','uEnv','uClouds','uWire','uDiff','uSpec','uShadow','uFlat','uCenter','uBlades'].includes(k))gl.uniform1i(l,v);
+      else if(v.length)gl['uniform'+v.length+'fv'](l,v);else gl.uniform1f(l,v)}
+    gl.uniform4fv(U('uMat'),M);gl.uniform1fv(U('uX'),X);gl.uniform1i(U('uLights'),ls.length);gl.uniform4fv(U('uL'),L);
+    gl.uniform2f(U('uRes'),W,H);gl.uniform1i(U('uTris'),s.n);gl.uniform1i(U('uSpp'),spp);
+    [['tTri',s.tTri],['tBvh',s.tBvh],['tImg',s.tImg],['tCau',s.tCau]].forEach(([n,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(U(n),i)});gl.activeTexture(gl.TEXTURE7);
+    const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);const ts=[];
+    for(let i=0;i<n;i++){const t=tex(W,H,null);ts.push(t);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,t,0)}
+    gl.drawBuffers(ts.map((_,i)=>gl.COLOR_ATTACHMENT0+i));gl.viewport(0,0,W,H);
+    if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)}else gl.disable(gl.BLEND);
+    return{f,ts,fr:U('uFrame')}}
+  const px=new Float32Array(4);
+  async function draw(o,frames){const S=Math.min(240,W);gl.enable(gl.SCISSOR_TEST);
+    for(let k=0;k<frames;k++){gl.uniform1i(o.fr,k);
+      for(let y=0;y<H;y+=S)for(let x=0;x<W;x+=S){gl.scissor(x,y,S,S);gl.drawArrays(gl.TRIANGLES,0,3);gl.flush()}
+      gl.readPixels(0,0,1,1,gl.RGBA,gl.FLOAT,px)}
+    gl.disable(gl.SCISSOR_TEST)}
+  async function send(name,scale){const d=new Float32Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.FLOAT,d);await fetch(`/put?id=${job.id}&buf=${name}&w=${W}&h=${H}`,{method:'POST',body:d})}
+  const free=o=>{o.ts.forEach(t=>gl.deleteTexture(t));gl.deleteFramebuffer(o.f)};
+  if(job.gbuf){const o=pass('#define GBUF\n',3,0,1,1,false);await draw(o,1);for(let i=0;i<3;i++){gl.readBuffer(gl.COLOR_ATTACHMENT0+i);await send(['nd','alb','pos'][i])}free(o)}
+  const per=job.per||4,o=pass(job.classic?'#define CLASSIC\n':'',1,0,Math.min(per,job.spp),1,true);await draw(o,Math.max(1,Math.round(job.spp/per)));await send('col');free(o);
+  await fetch(`/done?id=${job.id}&ms=${Math.round(performance.now()-t0)}&tris=${s.n}&err=${gl.getError()}`)}
+const SRC=fetch('trace.glsl').then(r=>r.text());
+(async()=>{for(;;){const j=await(await fetch('/job')).json();if(j.stop)break;
+  try{await run(j)}catch(e){await fetch('/fail?id='+j.id,{method:'POST',body:String(e.stack||e)})}}})();
+</script>

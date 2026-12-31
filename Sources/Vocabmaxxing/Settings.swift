@@ -49,9 +49,16 @@ final class Settings {
         set { store.set(newValue.sorted(), forKey: "givenStarters") }
     }
 
-    var order: [String] {
+    /// Which version of the included words was copied last.
+    var starters: String {
+        get { store.string(forKey: "starters") ?? "" }
+        set { store.set(newValue, forKey: "starters") }
+    }
+
+    /// Up to version 1.2 the word order was kept here. Now it has its own file.
+    var oldOrder: [String] {
         get { store.stringArray(forKey: "deck") ?? [] }
-        set { store.set(newValue, forKey: "deck") }
+        set { store.set(newValue.isEmpty ? nil : newValue, forKey: "deck") }
     }
 
     var position: Int {

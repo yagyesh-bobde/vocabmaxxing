@@ -23,8 +23,9 @@ final class StatusItem: NSObject, NSMenuDelegate {
         guard let word = library.current?.word else {
             button.image = nil
             button.title = "Vocabmaxxing"
-            button.toolTip = "No words are switched on"
-            button.setAccessibilityLabel("Vocabmaxxing, no words are switched on")
+            let why = library.sawEverything ? "You have seen every word" : "No words are switched on"
+            button.toolTip = why
+            button.setAccessibilityLabel("Vocabmaxxing. \(why)")
             return
         }
         button.title = settings.wordOnly ? word.term : ""
@@ -40,12 +41,16 @@ final class StatusItem: NSObject, NSMenuDelegate {
         menu.removeAllItems()
 
         let header = NSMenuItem()
-        header.view = MenuHeader.view(for: library.current)
+        header.view = MenuHeader.view(for: library.current, sawEverything: library.sawEverything)
         menu.addItem(header)
         menu.addItem(.separator())
 
         add("Next Word", to: menu, enabled: library.current != nil) { $0.nextWord() }
         add("Previous Word", to: menu, enabled: library.canGoBack) { $0.previousWord() }
+        if let term = library.current?.word.term {
+            let seen = library.isSeen(term)
+            add("Mark as Seen", to: menu, on: seen) { $0.library.setSeen(term, !seen) }
+        }
         add(settings.paused ? "Resume" : "Pause", to: menu) {
             $0.settings.paused.toggle()
             $0.restartTimer()
@@ -55,6 +60,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
         settings.searchShortcut.show(on: add("Search Words…", to: menu) { $0.toggleSearch() })
         addTopics(to: menu)
         add("Edit Words…", to: menu) { $0.editWords() }
+        if !library.seen.isEmpty { add("Show Seen Words Again… (\(library.seen.count))", to: menu) { $0.forgetSeenWords() } }
         menu.addItem(.separator())
 
         addChoices("Change Every", [5, 15, 20, 30, 60], current: settings.minutes, unit: "Minutes", to: menu) {
@@ -79,18 +85,35 @@ final class StatusItem: NSObject, NSMenuDelegate {
         menu.addItem(withTitle: "Quit Vocabmaxxing", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     }
 
+    /// Topics in groups, because there are too many for one list.
     private func addTopics(to menu: NSMenu) {
-        let topics = NSMenu()
-        topics.autoenablesItems = false
-        for topic in library.topics {
-            let on = library.isOn(topic.name)
-            add("\(topic.name) (\(topic.words.count))", to: topics, on: on) { [weak self] app in
-                app.library.setOn(topic.name, !on)
-                self?.refresh()
+        let all = NSMenu()
+        all.autoenablesItems = false
+        let groups = Dictionary(grouping: library.topics) { library.extras.topics[$0.name]?.group ?? "My topics" }
+        for (group, topics) in groups.sorted(by: { $0.key.localizedStandardCompare($1.key) == .orderedAscending }) {
+            let list = NSMenu()
+            list.autoenablesItems = false
+            let names = topics.map(\.name), on = names.filter(library.isOn)
+            if names.count > 1 {
+                add("All of These", to: list, on: on.count == names.count) { [weak self] app in
+                    app.library.setOn(names, on.count < names.count)
+                    self?.refresh()
+                }
+                list.addItem(.separator())
             }
+            for topic in topics {
+                let isOn = library.isOn(topic.name)
+                add("\(topic.name) (\(topic.words.count))", to: list, on: isOn) { [weak self] app in
+                    app.library.setOn([topic.name], !isOn)
+                    self?.refresh()
+                }
+            }
+            let entry = submenu(group, list)
+            entry.state = on.isEmpty ? .off : on.count == names.count ? .on : .mixed
+            all.addItem(entry)
         }
-        if library.topics.isEmpty { add("No topics yet", to: topics, enabled: false) { _ in } }
-        menu.addItem(submenu("Topics", topics))
+        if library.topics.isEmpty { add("No topics yet", to: all, enabled: false) { _ in } }
+        menu.addItem(submenu("Topics", all))
     }
 
     private func addChoices(_ title: String, _ choices: [Double], current: Double, unit: String, to menu: NSMenu,
