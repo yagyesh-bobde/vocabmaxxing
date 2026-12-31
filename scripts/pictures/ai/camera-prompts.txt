@@ -1,0 +1,33 @@
+low-angle|same person and place, camera near the ground looking steeply up at them, they look tall and powerful
+high-angle|same person and place, camera high above eye level looking down at them, they look small
+dutch-angle|same framing, but the camera is tilted sideways about 25 degrees so the horizon and buildings slant
+birds-eye|same person and place seen from directly overhead, straight down
+worms-eye|camera lying on the ground looking straight up past the person, buildings converge toward the sky
+over-the-shoulder|camera right behind the shoulder of a second person who is blurred in the foreground, facing the same person
+extreme-close-up|only the eyes of the same person fill the frame
+close-up|the face of the same person fills the frame, from chin to top of head
+medium-shot|same person framed from the waist up
+cowboy-shot|same person framed from the middle of the thighs up
+full-shot|same person framed from head to toe, filling the height of the frame
+extreme-wide|same person is tiny in a huge view of the same town and hills
+silhouette-light|same framing, the person is a pure black silhouette against a bright sky
+backlighting|same framing, strong sun directly behind the person, glowing outline, face in soft shadow
+golden-hour|same framing and pose, warm low sun just before sunset, long soft shadows, golden light
+blue-hour|same framing and pose, just after sunset, deep blue ambient light, warm street lamps on
+high-key|same framing, very bright picture, almost no shadows, white airy background
+hard-light|same framing, harsh small light source from the side, sharp dark shadow edges on face and wall
+soft-light|same framing, large diffused light source, very soft smooth shadow edges
+rembrandt|medium close shot of the same person, Rembrandt lighting: main light high at 45 degrees, dark far cheek with one small triangle of light under the eye
+split-light|medium close shot of the same person, split lighting: exactly one half of the face lit, the other half black
+butterfly-light|medium close shot of the same person facing the camera, butterfly lighting: light high in front, small butterfly shaped shadow right under the nose
+rim-light|same framing, dark scene with a thin bright line of light tracing the edge of hair and shoulders from behind
+neon-light|same framing at night, colored pink and blue neon light on the face and jacket, no readable signs
+shallow-focus|same framing, person perfectly sharp, background melted into large soft blur
+deep-focus|same framing, everything from the nearest stone to the far hills perfectly sharp
+bokeh|same framing at night, background lights turned into many large round soft circles
+fisheye|same place through a fisheye lens, strong round barrel distortion, everything bends around the center
+telephoto|same person, telephoto lens compression: the far hills and tower look huge and right behind them
+wide-lens|same person very close through an ultra wide lens, near parts stretched large, background far and small
+long-exposure|same framing, person stands still and sharp while passing people and lights are long smooth motion streaks
+foggy|same framing in thick fog, the background fades into pale gray layers
+god-rays|same framing, visible beams of sunlight cutting through mist between the buildings

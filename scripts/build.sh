@@ -27,13 +27,24 @@ cp Resources/Info.plist "$raw/Contents/"
 cp Resources/AppIcon.icns "$raw/Contents/Resources/"
 
 cp "Resources/Everyday words.csv" "$raw/Contents/Resources/EverydayWords.csv"
+cp Resources/Families.csv Resources/Pictures.csv "$raw/Contents/Resources/"
+cp "Resources/Topic groups.csv" "$raw/Contents/Resources/TopicGroups.csv"
+cp "Resources/First words.txt" "$raw/Contents/Resources/FirstWords.txt"
+cp -R Resources/Pictures "$raw/Contents/Resources/"
 
 # One file for all topics: many small files take more space on disk.
 topics="$raw/Contents/Resources/Topics.plist"
-plutil -create xml1 "$topics"
-for file in Resources/Topics/*.csv; do
-  plutil -insert "${file:t:r}" -string "$(<"$file")"$'\n' "$topics"
-done
+# Written by hand, as "plutil -insert" of macOS 15 crashes on a name that starts with a number.
+escape() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
+{
+  echo '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict>'
+  for file in Resources/Topics/*.csv; do
+    print -r -- "<key>$(print -r -- "${file:t:r}" | escape)</key><string>$(escape < "$file")"
+    echo "</string>"
+  done
+  echo '</dict></plist>'
+} > "$topics"
+plutil -lint -s "$topics"
 
 strip "$raw/Contents/MacOS/Vocabmaxxing" 2>/dev/null
 if [[ -n "$SIGN_ID" ]]; then

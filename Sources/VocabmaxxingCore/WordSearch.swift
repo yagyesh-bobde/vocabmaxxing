@@ -1,27 +1,29 @@
-import Accelerate
 import Foundation
 import NaturalLanguage
 
-/// Turns text into lists of numbers that are close together when the meaning is close.
+/// Knows which words are close in meaning.
 public struct Meaning {
-    /// `word` gets one lowercase word, `sentence` gets a short text. Both return nil when they don't know it.
-    public var word: (String) -> [Double]?
-    public var sentence: (String) -> [Double]?
+    /// Gets one lowercase word. Returns the words nearest to it, from 0 (nothing in common) to 1 (the same).
+    public var near: (String) -> [String: Double]
 
-    public init(word: @escaping (String) -> [Double]?, sentence: @escaping (String) -> [Double]?) {
-        self.word = word
-        self.sentence = sentence
+    public init(near: @escaping (String) -> [String: Double]) {
+        self.near = near
     }
 
     /// Apple's language data, which is part of macOS and works offline. Without it, search only matches letters.
     public static func apple() -> Meaning {
         let words = NLEmbedding.wordEmbedding(for: .english)
-        let sentences = NLEmbedding.sentenceEmbedding(for: .english)
-        return Meaning(word: { words?.vector(for: $0) }, sentence: { sentences?.vector(for: $0) })
+        return Meaning { word in
+            autoreleasepool {
+                let found = words?.neighbors(for: word, maximumCount: 1000) ?? []
+                // Apple gives the length between two vectors of length 1. Turn it into how much they point the same way.
+                return Dictionary(found.map { ($0.0, max(0, 1 - $0.1 * $0.1 / 2)) }, uniquingKeysWith: max)
+            }
+        }
     }
 }
 
-/// Finds a word from a description in everyday language.
+/// Finds a word, or a whole family of words, from a description in everyday language.
 /// Not safe to use from two threads at once: Apple's language data crashes when that happens.
 public final class WordSearch {
     public struct Match: Equatable {
@@ -29,116 +31,255 @@ public final class WordSearch {
         public let word: Word
     }
 
-    private struct Entry {
-        let match: Match
-        let term: String
-        /// Places in `vocabulary`, and how much each word counts here.
-        let tokens: [(place: Int, weight: Double)]
-        let texts: [String]
+    /// Words that belong together, such as everything that opens on top of a screen.
+    public struct Family: Equatable {
+        public let name: String
+        public let words: [Match]
     }
 
-    private struct Known {
-        let text: String
-        let stem: String
-        let vector: [Float]
+    public struct Found: Equatable {
+        /// The best single words, best first.
+        public var words: [Match] = []
+        /// The families the question asks for, best first.
+        public var families: [Family] = []
+        /// The question names a family, such as "game styles", so the family matters more than the words.
+        public var asksForFamily = false
+
+        public init() {}
+        public var isEmpty: Bool { words.isEmpty && families.isEmpty }
     }
 
-    /// Below this, the best match is a guess. Found by comparing real questions with unrelated ones.
-    static let enough = 0.55
+    private struct Group {
+        let name: String
+        /// The words of its name, and of each other way to ask for it.
+        let names: [[Int32]]
+        let phrases: [[Int32]]
+        var members: [Int32] = []
+    }
+
+    /// Below this, a match is noise. Found by comparing real questions with random letters.
+    static let enough = 0.2
     /// The most a rare word in the question can count, compared to common ones.
-    private static let rarest = 3.0
+    private static let rarest = 6.0
 
     private let meaning: Meaning
-    private var entries: [Entry] = []
+    private var matches: [Match] = []
+    private var terms: [String] = []
+    /// How much a word counts for being switched on or marked Repeat, when two fit equally well.
+    private var bonus: [Float] = []
+    /// The texts of entry `i` are `texts[entryStarts[i]..<entryStarts[i + 1]]`, and the words of a text are found the same way.
+    /// Flat lists, because there are hundreds of thousands of words.
+    private var entryStarts: [Int32] = [0]
+    private var textStarts: [Int32] = [0]
+    private var textWeights: [Float] = []
+    private var tokens: [Int32] = []
+    /// How much each word in `vocabulary` says. Rare words say more.
+    private var rarities: [Float] = []
     /// Every different word in the entries, so each one is compared with the question only once.
-    private var vocabulary: [Known] = []
+    private var vocabulary: [String] = []
+    private var places: [String: Int32] = [:]
+    private var placesOfStem: [String: [Int32]] = [:]
     private var counts: [String: Int] = [:]
-    private var wordVectors: [String: [Float]] = [:]
-    private var textVectors: [String: [Float]] = [:]
+    private var groups: [Group] = []
+    private var asked: [String: [Float]] = [:]
 
     public init(meaning: Meaning = .apple()) {
         self.meaning = meaning
     }
 
-    /// Reads the words. The first time takes about a second. Later only new and changed meanings are read.
-    /// `hints` has more everyday ways to describe a word, by lowercase term.
-    public func load(_ topics: [Topic], hints: [String: String] = [:]) {
-        var seen: Set<String> = []
-        var places: [String: Int] = [:]
-        vocabulary = []
-        func place(_ text: String) -> Int {
+    /// Reads the words. `isOn` says whether a topic is switched on.
+    public func load(_ topics: [Topic], extras: Extras = Extras(), isOn: (String) -> Bool = { _ in true }) {
+        matches = []; terms = []; bonus = []; entryStarts = [0]; textStarts = [0]; textWeights = []; tokens = []; vocabulary = []; places = [:]
+        placesOfStem = [:]; counts = [:]; groups = []; asked = [:]
+
+        var stems: [String] = []
+        func place(_ text: String) -> Int32 {
             if let place = places[text] { return place }
-            places[text] = vocabulary.count
-            vocabulary.append(Known(text: text, stem: Self.stem(text), vector: vector(text)))
-            return vocabulary.count - 1
+            let place = Int32(vocabulary.count), stem = Self.stem(text)
+            places[text] = place
+            vocabulary.append(text)
+            stems.append(stem)
+            placesOfStem[stem, default: []].append(place)
+            return place
         }
-        entries = topics.flatMap { topic in
-            topic.words.compactMap { word -> Entry? in
+
+        var number: [String: Int] = [:]
+        for family in extras.families {
+            // "Sheets and drawers" is asked for as "sheets" or as "drawers".
+            let names = [family.name] + family.name.components(separatedBy: " and ")
+            let phrases = (names + family.also.components(separatedBy: ";")).map { Self.useful(Self.words(in: $0)).map(place) }
+            number[(family.isTopic ? "topic " : "family ") + family.name] = groups.count
+            groups.append(Group(name: family.name, names: phrases.prefix(names.count).filter { !$0.isEmpty },
+                                phrases: phrases.dropFirst(names.count).filter { !$0.isEmpty }))
+        }
+
+        var seen: Set<String> = []
+        for topic in topics {
+            let on = isOn(topic.name)
+            // The user's own topics are families too, by their name.
+            let topicGroup = number["topic " + topic.name] ?? groups.count
+            if topicGroup == groups.count {
+                groups.append(Group(name: topic.name, names: [Self.useful(Self.words(in: topic.name)).map(place)], phrases: []))
+            }
+            for word in topic.words {
                 // The same word can be in two topics. Show it once, unless it means something else there.
-                guard seen.insert("\(word.term)\t\(word.meaning)".lowercased()).inserted else { return nil }
-                let fields: [(text: String, weight: Double)] = [
-                    (word.term, 1), (word.meaning, 1), (word.short, 0.9), (word.example, 0.4),
-                    (hints[word.term.lowercased()] ?? "", 0.9),
-                ]
-                var tokens: [(place: Int, weight: Double)] = []
-                for field in fields {
-                    for text in Self.useful(Self.words(in: field.text)) { tokens.append((place(text), field.weight)) }
+                guard seen.insert("\(word.term)\t\(word.meaning)".lowercased()).inserted else { continue }
+                let key = word.term.lowercased(), index = Int32(matches.count)
+                groups[topicGroup].members.append(index)
+                if let family = extras.familyOf[key], let group = number["family " + family] { groups[group].members.append(index) }
+
+                var used: Set<String> = []
+                func add(_ text: String, _ weight: Float) {
+                    let words = Self.useful(Self.words(in: text)).map(place)
+                    guard !words.isEmpty else { return }
+                    tokens += words
+                    used.formUnion(words.map { stems[Int($0)] })
+                    textStarts.append(Int32(tokens.count))
+                    textWeights.append(weight)
                 }
-                return Entry(match: Match(topic: topic.name, word: word), term: Self.words(in: word.term).joined(separator: " "),
-                             tokens: tokens,
-                             texts: Array(Set([word.meaning, word.short].filter { !$0.isEmpty })))
+                add(word.term, 1)
+                add(word.meaning, 1)
+                if word.short != word.meaning { add(word.short, 0.95) }
+                (extras.hints[key] ?? "").components(separatedBy: ";").forEach { add($0, 0.95) }
+                add(word.example, 0.4)
+                for stem in used { counts[stem, default: 0] += 1 }
+                entryStarts.append(Int32(textWeights.count))
+                matches.append(Match(topic: topic.name, word: word))
+                terms.append(Self.words(in: word.term).joined(separator: " "))
+                bonus.append((on ? 0.04 : 0) + (word.important ? 0.03 : 0))
             }
         }
-        counts = [:]
-        for entry in entries {
-            for stem in Set(entry.tokens.map { vocabulary[$0.place].stem }) { counts[stem, default: 0] += 1 }
-        }
-        let texts = Set(entries.flatMap(\.texts))
-        textVectors = textVectors.filter { texts.contains($0.key) }
-        for text in texts where textVectors[text] == nil {
-            textVectors[text] = autoreleasepool { Self.unit(meaning.sentence(text)) }
-        }
+        groups.removeAll { $0.members.count < 2 }
+        rarities = stems.map(rarity)
     }
 
     /// The best matches, best first. Empty when nothing fits.
-    public func find(_ question: String, limit: Int = 5) -> [Match] {
+    public func find(_ question: String, limit: Int = 8) -> Found {
         let all = Self.words(in: question)
         let typed = all.joined(separator: " ")
-        guard !typed.isEmpty else { return [] }
-        let asked = Self.useful(all).map { text -> (weight: Double, known: Bool, closeness: [Double]) in
-            let stem = Self.stem(text), vector = vector(text)
-            let rarity = log(1 + Double(entries.count) / Double(1 + counts[stem, default: 0]))
-            return (weight: min(rarity, Self.rarest), known: !vector.isEmpty,
-                    closeness: vocabulary.map { Self.closeness(text, stem, vector, $0) })
+        var found = Found()
+        guard !typed.isEmpty, !matches.isEmpty else { return found }
+        let words = Self.useful(all).map { text -> (weight: Float, closeness: [Float]) in
+            (rarity(Self.stem(text)), closeness(text))
         }
-        let total = asked.reduce(0) { $0 + $1.weight }
-        let whole = asked.contains(where: \.known) ? autoreleasepool { Self.unit(meaning.sentence(question.lowercased())) } : []
+        let total = max(words.reduce(0) { $0 + $1.weight }, 0.001)
 
-        let scored = entries.enumerated().compactMap { index, entry -> (index: Int, score: Double)? in
-            var score = asked.reduce(0) { sum, word in
-                sum + word.weight * (entry.tokens.map { word.closeness[$0.place] * $0.weight }.max() ?? 0)
-            } / max(total, 0.001)
-            score += 0.5 * (entry.texts.map { Self.dot(textVectors[$0] ?? [], whole) }.max() ?? 0)
-            score += Self.spelling(typed, entry.term)
-            return score >= Self.enough ? (index, score) : nil
+        // How well the question covers each word, to see how much of a text it is about.
+        let covered = vocabulary.indices.map { place in words.reduce(Float(0)) { max($0, $1.closeness[place]) } }
+        var scored: [(index: Int, score: Double)] = []
+        var bestOfWord = [Float](repeating: 0, count: words.count)
+        for index in matches.indices {
+            for number in words.indices { bestOfWord[number] = 0 }
+            var bestText: Float = 0
+            for text in Int(entryStarts[index])..<Int(entryStarts[index + 1]) {
+                let range = Int(textStarts[text])..<Int(textStarts[text + 1]), weight = textWeights[text]
+                var said: Float = 0, about: Float = 0, asked: Float = 0
+                for token in tokens[range] {
+                    let rarity = rarities[Int(token)]
+                    said += rarity
+                    about += rarity * covered[Int(token)]
+                }
+                for number in words.indices {
+                    var best: Float = 0
+                    for token in tokens[range] { best = max(best, words[number].closeness[Int(token)]) }
+                    bestOfWord[number] = max(bestOfWord[number], best * weight)
+                    asked += words[number].weight * best
+                }
+                bestText = max(bestText, weight * asked / total * pow(about / said, 0.6))
+            }
+            var whole: Float = 0
+            for number in words.indices { whole += words[number].weight * bestOfWord[number] }
+            let sum = Double(whole / total + bestText) / 2 + Self.spelling(typed, terms[index])
+            if sum >= Self.enough { scored.append((index, sum + Double(bonus[index]))) }
         }
-        return scored.sorted { ($1.score, $0.index) < ($0.score, $1.index) }.prefix(limit).map { entries[$0.index].match }
+        found.words = scored.sorted { ($1.score, $0.index) < ($0.score, $1.index) }.prefix(limit).map { matches[$0.index] }
+
+        let score = Dictionary(uniqueKeysWithValues: scored.map { (Int32($0.index), $0.score) })
+        var fitting = families(for: question)
+        let best = scored.max { $0.score < $1.score }?.index ?? 0, namesWord = terms[best] == typed
+        // Someone who types a word they know wants to see what is like it.
+        if namesWord, let own = groups.filter({ $0.members.contains(Int32(best)) }).min(by: { $0.members.count < $1.members.count }),
+           !fitting.prefix(4).contains(where: { $0.group.name == own.name }) {
+            fitting.insert(Fit(group: own, score: 0), at: 0)
+        }
+        found.families = fitting.prefix(4).map { fit in
+            // The words that fit the question first, the others in the order of their topic.
+            let members = fit.group.members.enumerated().sorted {
+                (score[$1.element] ?? 0, $0.offset) < (score[$0.element] ?? 0, $1.offset)
+            }
+            return Family(name: fit.group.name, words: members.map { matches[Int($0.element)] })
+        }
+        found.asksForFamily = !namesWord && (fitting.first?.score ?? 0) >= Self.namesFamily
+        return found
     }
 
-    /// Reads "Resources/Everyday words.csv".
-    public static func hints(csv: String) -> [String: String] {
-        let rows = CSV.parse(csv).dropFirst().filter { $0.count > 1 }
-        return Dictionary(rows.map { ($0[0].lowercased(), $0[1]) }, uniquingKeysWith: { first, _ in first })
+    private struct Fit {
+        let group: Group
+        let score: Double
+        var size: Int { group.members.count }
+    }
+
+    /// The families a question asks for, best first. "Modals and sheets" asks for two.
+    private func families(for question: String) -> [Fit] {
+        var best: [String: Fit] = [:]
+        let parts = question.lowercased().replacingOccurrences(of: " or ", with: ",").replacingOccurrences(of: " and ", with: ",")
+            .replacingOccurrences(of: "&", with: ",").components(separatedBy: ",")
+        for part in Set(parts + [question]) {
+            let all = Self.useful(Self.words(in: part))
+            let left = all.filter { !Self.askingWords.contains($0) }
+            let words = (left.isEmpty ? all : left).map { (weight: rarity(Self.stem($0)), closeness: closeness($0)) }
+            guard !words.isEmpty else { continue }
+            let total = max(words.reduce(0) { $0 + $1.weight }, 0.001)
+            for group in groups {
+                let score = max(Self.fit(words, total, group.names) + 0.01, Self.fit(words, total, group.phrases))
+                guard score >= Self.familyFits, score > best[group.name]?.score ?? 0 else { continue }
+                best[group.name] = Fit(group: group, score: score)
+            }
+        }
+        // Of two that fit equally well, the big one has more to look at.
+        return best.values.sorted { ($0.score, $0.size, $1.group.name) > ($1.score, $1.size, $0.group.name) }
     }
 
     // MARK: Scores
 
-    /// 1 for the same word, less for a related one.
-    private static func closeness(_ text: String, _ stem: String, _ vector: [Float], _ other: Known) -> Double {
-        if stem == other.stem { return 1 }
-        if text.count > 2, other.text.hasPrefix(text) { return 0.9 } // still typing
-        if SameMeaning.has(stem, other.stem) { return 0.8 }
-        return pow(max(0, dot(vector, other.vector)), 2)
+    private func rarity(_ stem: String) -> Float {
+        Float(min(log(1 + Double(matches.count) / Double(1 + counts[stem, default: 0])), Self.rarest))
+    }
+
+    /// Every word asked for has to be in one way to ask for the family.
+    private static let familyFits = 0.76
+    /// From here on the question is a name of the family.
+    private static let namesFamily = 0.9
+
+    private static func fit(_ words: [(weight: Float, closeness: [Float])], _ total: Float, _ phrases: [[Int32]]) -> Double {
+        phrases.reduce(0) { best, phrase in
+            let score = words.reduce(Float(0)) { sum, word in
+                sum + word.weight * phrase.reduce(Float(0)) { max($0, word.closeness[Int($1)]) }
+            } / total
+            // "sheet" fits "bottom sheet", but it fits "sheet" better.
+            return max(best, Double(score) - Double(max(0, phrase.count - words.count)) * 0.06)
+        }
+    }
+
+    /// How close a word is to every word in `vocabulary`: 1 for the same word, less for a related one.
+    private func closeness(_ text: String) -> [Float] {
+        if let known = asked[text] { return known }
+        var result = [Float](repeating: 0, count: vocabulary.count)
+        for (word, closeness) in meaning.near(text) {
+            if let place = places[word] { result[Int(place)] = Float(closeness * closeness) }
+        }
+        let stem = Self.stem(text)
+        for same in SameMeaning.stems(like: stem) {
+            for place in placesOfStem[same] ?? [] { result[Int(place)] = max(result[Int(place)], 0.8) }
+        }
+        if text.utf8.count > 2 { // still typing
+            let start = Array(text.utf8)
+            for (place, word) in vocabulary.enumerated() where word.utf8.starts(with: start) { result[place] = max(result[place], 0.9) }
+        }
+        for place in placesOfStem[stem] ?? [] { result[Int(place)] = 1 }
+        if asked.count > 30 { asked = [:] }
+        asked[text] = result
+        return result
     }
 
     /// Someone who already knows the word, or the start of it, gets it first.
@@ -147,23 +288,6 @@ public final class WordSearch {
         if term.hasPrefix(typed) { return 2 }
         if (" " + term).contains(" " + typed) { return 1 }
         return 0
-    }
-
-    /// Empty for a word Apple's data does not know.
-    private func vector(_ word: String) -> [Float] {
-        let known = wordVectors[word] ?? Self.unit(meaning.word(word))
-        wordVectors[word] = known
-        return known
-    }
-
-    private static func unit(_ vector: [Double]?) -> [Float] {
-        guard let vector else { return [] }
-        let length = vDSP.sumOfSquares(vector).squareRoot()
-        return length > 0 ? vDSP.doubleToFloat(vDSP.divide(vector, length)) : []
-    }
-
-    private static func dot(_ a: [Float], _ b: [Float]) -> Double {
-        a.count == b.count && !a.isEmpty ? Double(vDSP.dot(a, b)) : 0
     }
 
     // MARK: Words
@@ -175,6 +299,9 @@ public final class WordSearch {
         how there here then than too very just some any thing things something someone up out off into have has had s \
         t re ll don make makes made get gets got want need like let lets put way
         """.split(separator: " ").map(String.init))
+
+    /// "Types of buttons" asks for buttons.
+    private static let askingWords: Set<String> = ["types", "type", "kinds", "kind", "sorts", "sort", "different", "examples", "ideas", "list", "all", "related", "terms"]
 
     static func words(in text: String) -> [String] {
         text.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }

@@ -1,0 +1,41 @@
+low angle | low-angle | before
+low angle shot | low-angle | before
+high angle shot | high-angle | before
+dutch angle | dutch-angle | before
+bird's-eye view | birds-eye | before
+overhead shot | birds-eye | before
+top shot | birds-eye | before
+worm's-eye view | worms-eye | before
+over-the-shoulder shot | over-the-shoulder | before
+extreme close-up | extreme-close-up | before
+close-up | close-up | before
+medium shot | medium-shot | before
+cowboy shot | cowboy-shot | before
+full shot | full-shot | before
+extreme wide shot | extreme-wide | before
+silhouette photography | silhouette-light | before
+silhouette lighting | silhouette-light | before
+backlighting | backlighting | before
+golden hour | golden-hour | before
+golden hour lighting | golden-hour | before
+blue hour | blue-hour | before
+high-key lighting | high-key | before
+hard light | hard-light | before
+Rembrandt lighting | rembrandt | butterfly-light
+low-key lighting | rembrandt | butterfly-light
+split lighting | split-light | butterfly-light
+rim lighting | rim-light | before
+neon lighting | neon-light | before
+shallow depth of field | shallow-focus | before
+shallow focus | shallow-focus | before
+deep focus | deep-focus | shallow-focus
+deep focus composition | deep-focus | shallow-focus
+bokeh | bokeh | before
+fisheye lens | fisheye | before
+telephoto lens | telephoto | before
+lens compression | telephoto | before
+ultra-wide lens | wide-lens | before
+long exposure | long-exposure | before
+atmospheric perspective | foggy | before
+fog | foggy | before
+god rays | god-rays | before

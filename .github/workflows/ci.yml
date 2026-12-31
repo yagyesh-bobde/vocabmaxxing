@@ -11,5 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./scripts/notes.sh notes
-      - run: swift test
+      - run: swift test -c release -Xswiftc -enable-testing --scratch-path .build/tests
       - run: ./scripts/build.sh

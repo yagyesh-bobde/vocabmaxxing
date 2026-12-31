@@ -16,6 +16,10 @@ enum Design {
         static let text = dynamic(light: 0x0D0D0D, dark: 0xFFFFFF, alpha: (1, 0.96))
         static let textSecondary = dynamic(light: 0x0D0D0D, dark: 0xFFFFFF, alpha: (0.65, 0.68))
 
+        /// A thin edge around pictures, and the dark label on top of them.
+        static let pictureEdge = dynamic(light: 0xFFFFFF, dark: 0xFFFFFF, alpha: (0.12, 0.12))
+        static let onPicture = dynamic(light: 0x000000, dark: 0x000000, alpha: (0.6, 0.6))
+
         /// Something went wrong. Only used on the black island.
         static let warning = dynamic(light: 0xFFB4A8, dark: 0xFFB4A8)
 
@@ -40,7 +44,11 @@ enum Design {
         static let tag = NSFont.systemFont(ofSize: 11, weight: .medium)
     }
 
+    static let easeOut = CAMediaTimingFunction(controlPoints: 0.23, 1, 0.32, 1)
+    static let easeInOut = CAMediaTimingFunction(controlPoints: 0.77, 0, 0.175, 1)
+
     enum Radius {
+        static let thumbnail: CGFloat = 6
         static let row: CGFloat = 8
         static let box: CGFloat = 14
         static let island: CGFloat = 28

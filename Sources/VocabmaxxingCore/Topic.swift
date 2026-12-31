@@ -39,6 +39,23 @@ public struct Topic: Equatable {
     }
 }
 
+extension Topic {
+    /// What to put at the end of a file to add these words, in the columns the file has. Nil when the file is broken off.
+    static func ending(_ csv: String, with words: [Word]) -> String? {
+        let (rows, delimiter, isWhole) = CSV.read(csv)
+        guard isWhole else { return nil }
+        let first = rows.first?.map { $0.trimmed.lowercased() } ?? []
+        let header = first.contains("word") ? first : columns
+        let added = words.map { word -> [String] in
+            let values = ["word": word.term, "meaning": word.meaning, "short": word.short, "example": word.example,
+                          "important": word.important ? "yes" : ""]
+            return header.map { values[$0] ?? "" }
+        }
+        let gap = csv.isEmpty || csv.hasSuffix("\n") || csv.hasSuffix("\r\n") ? "" : "\n"
+        return gap + CSV.encode(added, delimiter: delimiter)
+    }
+}
+
 extension String {
     var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
 }

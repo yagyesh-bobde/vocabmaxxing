@@ -35,13 +35,18 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
 
         topicList.isOn = { [library] in library.isOn($0) }
         topicList.onToggle = { [weak self] name, on in
-            self?.library.setOn(name, on)
+            self?.library.setOn([name], on)
             self?.changed()
         }
         topicList.onSelect = { [weak self] in self?.showTopic() }
         topicList.onAdd = { [weak self] in self?.addTopic() }
         topicList.onRename = { [weak self] in self?.renameTopic($0, to: $1) }
         topicList.onDelete = { [weak self] in self?.deleteTopic($0) }
+        wordTable.isSeen = { [library] in library.isSeen($0) }
+        wordTable.onSeen = { [weak self] term, seen in
+            self?.library.setSeen(term, seen)
+            self?.changed()
+        }
         wordTable.onChange = { [weak self] in self?.save($0) }
         wordTable.onOpenFolder = { [library] in NSWorkspace.shared.open(library.store.folder) }
     }
@@ -57,7 +62,9 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
 
     /// The files may have been edited in another app meanwhile.
     func windowDidBecomeKey(_ notification: Notification) {
-        guard library.reloadIfChanged() else { return }
+        // The timer or the menu may have read the new files already, so also look at what the table shows.
+        let changedNow = library.reloadIfChanged()
+        guard changedNow || !wordTable.shows(library.topics.first { $0.name == topicList.selected }) else { return }
         changed()
         refresh(select: topicList.selected)
     }
@@ -94,8 +101,8 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
         var name = old
         attempt { name = try library.store.rename(old, to: new) }
         if name != old {
-            library.setOn(old, true) // forget the old name
-            library.setOn(name, wasOn)
+            library.setOn([old], true) // forget the old name
+            library.setOn([name], wasOn)
         }
         reload(select: name)
     }
@@ -110,7 +117,7 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
         alert.beginSheetModal(for: window) { [weak self] response in
             guard let self, response == .alertFirstButtonReturn else { return }
             self.attempt { try self.library.store.trash(name) }
-            self.library.setOn(name, true) // a new topic with this name should start switched on
+            self.library.setOn([name], true) // a new topic with this name should start switched on
             self.reload(select: nil)
         }
     }

@@ -115,4 +115,51 @@ final class DeckTests: XCTestCase {
     func testBadSavedPositionIsIgnored() {
         XCTAssertEqual(Deck(order: ["a"], position: 9).position, 0)
     }
+
+    func testAWordMarkedAsSeenDoesNotComeBack() {
+        let all = cards(40, important: 10)
+        var deck = Deck()
+        deck.sync(all)
+        for _ in 0..<5 { deck.advance(all) }
+        let seen = deck.current!, left = all.filter { $0.id != seen }
+        deck.sync(left, resting: [seen])
+        XCTAssertEqual(deck.current, seen, "it stays until the next word")
+        for _ in 0..<500 {
+            deck.advance(left)
+            XCTAssertNotEqual(deck.current, seen)
+        }
+    }
+
+    func testYouCanGoBackToAWordMarkedAsSeen() {
+        let all = cards(40)
+        var deck = Deck()
+        deck.sync(all)
+        let seen = deck.current!, left = all.filter { $0.id != seen }
+        deck.advance(all)
+        deck.sync(left, resting: [seen])
+        deck.back()
+        XCTAssertEqual(deck.current, seen)
+    }
+
+    func testOneInThreeWordsHasAPictureWhileThereAreAny() {
+        let all = (0..<900).map { Deck.Card(id: "w\($0)", important: false, pictured: $0 < 100) }
+        var deck = Deck()
+        deck.sync(all)
+        let start = deck.order.prefix(300)
+        XCTAssertEqual(start.filter { Int($0.dropFirst())! < 100 }.count, 100)
+        XCTAssertEqual(Set(deck.order).count, 900)
+    }
+
+    func testThousandsOfNewWordsAreQuick() {
+        let few = cards(230, important: 70)
+        var deck = Deck()
+        deck.sync(few)
+        let current = deck.current, all = few + cards(25_000, important: 2_500, prefix: "new")
+        let start = Date()
+        deck.sync(all)
+        deck.advance(all)
+        XCTAssertLessThan(Date().timeIntervalSince(start), 2)
+        XCTAssertEqual(deck.order.first, current)
+        XCTAssertEqual(Set(deck.order).count, all.count)
+    }
 }

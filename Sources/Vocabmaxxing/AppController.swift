@@ -26,10 +26,10 @@ final class AppController: NSObject, NSApplicationDelegate {
     func toggleSearch() {
         if island.isInUse { return island.close() }
         wordsChanged()
-        finder.read(library.topics)
-        let search = SearchView(finder: finder)
+        finder.read(library.topics, extras: library.extras, hidden: settings.hiddenTopics)
+        let search = SearchView(finder: finder, library: library)
         search.onEditWords = { [weak self] in self?.editWords() }
-        island.open(search)
+        island.open(search) { [weak self] in self?.finder.restLater() }
     }
 
     func pickSearchShortcut() {
@@ -66,6 +66,20 @@ final class AppController: NSObject, NSApplicationDelegate {
         statusItem.refresh()
     }
 
+    /// Asks first, because the marks can't be brought back.
+    func forgetSeenWords() {
+        let count = library.seen.count
+        let alert = NSAlert()
+        alert.messageText = count == 1 ? "Show the seen word again?" : "Show all \(count) seen words again?"
+        alert.informativeText = "This removes every “seen” mark. To bring back one word, find it with Search Words and click Seen."
+        alert.addButton(withTitle: "Show Again")
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        library.forgetSeen()
+        wordsChanged()
+    }
+
     func editWords() {
         editor.open()
     }
@@ -79,7 +93,8 @@ final class AppController: NSObject, NSApplicationDelegate {
     func popUp() {
         // A search the user has open is more important than the next word.
         guard settings.popupSeconds > 0, !island.isInUse, let entry = library.current else { return }
-        island.show(entry.word, topic: entry.topic, for: settings.popupSeconds)
+        let seen = SeenButton(library.isSeen(entry.word.term)) { [weak self] in self?.library.setSeen(entry.word.term, $0) }
+        island.show(entry.word, topic: entry.topic, picture: library.extras.pictures[entry.word.term.lowercased()], seen: seen, for: settings.popupSeconds)
         guard !settings.silent else { return }
         pop?.stop() // restart it if the last pop is still playing
         pop?.volume = 0.5

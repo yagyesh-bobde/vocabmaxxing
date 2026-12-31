@@ -1,0 +1,32 @@
+bird's-eye view|bird's eye view
+worm's-eye view|worm's eye view
+silhouette lighting|silhouette framing
+shallow focus|selective focus
+ambient light term|ambient light
+overcast lighting|overcast light
+diffuse light|diffused light
+list skeleton screen|skeleton screen
+OLED black theme|OLED true black
+solid icons|filled icon
+line icons|outline icon
+cubic-bezier|cubic bezier
+line graph gridlines|gridlines
+vignetting|lens vignetting
+tilt-shift|tilt-shift lens
+black and white|black and white photography
+grayscale|grayscale conversion
+desaturated|desaturation
+high contrast|contrast boost
+milk blacks|lifted blacks
+selective colour|selective color
+color cast|colour cast
+night vision|night vision look
+centered composition|centered symmetry
+eyeline room|lead room
+crop|cropping
+widows and orphans|widow
+old-style figures|oldstyle figures
+smart quotes|curly quotes
+line spacing|leading
+font size|point size
+rack focus|rack focus reveal

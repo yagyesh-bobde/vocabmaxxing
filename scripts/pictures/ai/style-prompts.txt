@@ -1,0 +1,112 @@
+cel-shading|cel shaded 3D game render, toon shading with two or three hard light steps, clean dark outlines, bright saturated colors
+anime|modern Japanese anime film background and character, clean line art, bright detailed painted sky
+hand-painted|hand-painted fantasy game art, chunky stylized 3D shapes with painterly brush textures and warm painted light
+voxel-art|voxel art, the whole world built from small cubes, soft ambient occlusion
+isometric|isometric game art, seen from a fixed high diagonal angle with no perspective, as a neat diorama tile
+8-bit|8-bit home console game screen, very chunky pixels, about 12 flat colors, tiled background
+1-bit|1-bit black and white pixel art with ordered dithering, only pure black and pure white pixels
+ps1-graphics|1990s first PlayStation 3D game screenshot, very low polygon models, warped low resolution textures, visible color dithering, jagged edges, distance fog
+claymation|claymation stop motion set, everything made from modeling clay with fingerprints, studio lighting
+papercraft|papercraft diorama of folded and cut layered colored paper with soft shadows
+plastic-bricks|scene built from generic interlocking plastic toy bricks, studded surfaces, glossy plastic
+watercolor|loose watercolor painting, transparent washes, blooms, white paper showing through
+oil-painting|classical oil painting with rich glazes, visible canvas and brushwork
+gouache|gouache illustration, matte opaque flat shapes, visible dry brush edges
+impasto|impasto palette knife painting, extremely thick ridges of paint catching light
+ink-wash|East Asian ink wash painting (sumi-e), black ink only in many greys, few brush strokes, much empty paper
+pencil-sketch|graphite pencil sketch on white paper, loose construction lines, hatching
+charcoal|charcoal drawing, deep smudged blacks, rough paper grain, erased highlights
+pastel|soft chalk pastel drawing on toned paper, powdery blended strokes
+colored-pencil|colored pencil drawing, layered visible pencil strokes, paper grain
+pen-and-ink|pen and ink drawing with dense cross-hatching, black ink on white paper
+stippling|stippling illustration made only from thousands of tiny black ink dots
+engraving|19th century steel engraving like a banknote, fine parallel swelling lines, one ink color
+woodcut|bold black and white woodcut print, rough carved gouge marks
+linocut|two color linocut print, bold carved shapes, slightly uneven ink
+risograph|risograph print in two spot inks (fluorescent pink and blue), grainy halftone, slight misregistration
+screen-printing|screen printed poster, four flat inks, slight overlaps, no gradients
+stained-glass|stained glass window, colored glass pieces with thick black lead lines, light shining through
+mosaic|Roman mosaic of small stone tiles with visible grout
+fresco|Italian Renaissance fresco on plaster, matte earthy colors, fine cracks
+illuminated-manuscript|medieval illuminated manuscript miniature, gold leaf, flat perspective, decorated border without letters
+tapestry|medieval woven wool tapestry, visible weave, muted plant dye colors
+impressionism|French Impressionist oil painting of the 1870s, short broken strokes of pure color, flickering light
+post-impressionism|Post-Impressionist painting of the late 1880s, swirling thick directional strokes, intense blue and yellow
+pointillism|Pointillist painting of the 1880s, tiny separate dots of pure color
+expressionism|German Expressionist painting around 1912, distorted angular shapes, violent unnatural colors
+fauvism|Fauvist painting of 1905, wild pure unmixed colors, loose flat brushwork
+cubism|Analytical and synthetic Cubist painting around 1912, objects broken into overlapping geometric facets seen from many sides
+surrealism|1930s Surrealist oil painting, dreamlike impossible changes such as melting and floating objects, long shadows, precise finish
+futurism|Italian Futurist painting around 1912, repeated force lines and shards showing speed
+art-deco|Art Deco travel poster of the 1930s, streamlined geometric shapes, sunrays, gold, navy and cream, smooth airbrush shading
+bauhaus|Bauhaus composition of the 1920s, only circles, squares, triangles and straight lines in red, blue, yellow and black
+de-stijl|De Stijl composition, only black horizontal and vertical lines with red, yellow, blue and white rectangles, scene barely readable
+constructivism|1920s Soviet Constructivist poster, red, black and cream, steep diagonals, photomontage
+suprematism|Suprematist painting around 1916, floating tilted plain geometric shapes on white
+pop-art|1960s Pop Art, thick black outlines, flat primary colors, big Ben-Day dots
+op-art|1960s Op Art, scene formed only by warped black and white stripes that seem to move
+minimalism|extremely minimalist picture, only a few plain shapes and three soft colors, lots of empty space
+romanticism|Romantic landscape painting around 1820, dramatic stormy sky, tiny subject against awesome nature
+baroque|Baroque oil painting of the 1600s, dark background, dramatic single light, rich deep colors
+chiaroscuro|painting with extreme chiaroscuro, strong single candle-like light against near black shadows
+rococo|Rococo painting of the 1750s, pastel pink and sky blue, soft feathery trees, playful and light
+renaissance|High Renaissance oil painting around 1500, soft sfumato, balanced composition, calm muted colors
+byzantine|Byzantine icon style, gold background, flat frontal shapes, dark outlines
+ancient-egyptian|Ancient Egyptian wall painting, flat profile figures, horizontal registers, ochre, turquoise and black, no writing
+greek-vase|Ancient Greek black-figure vase painting, black silhouettes on orange clay with scratched details, meander border
+cave-painting|prehistoric cave painting on rough rock wall, ochre and charcoal, simple animal shapes
+flat-design|flat design vector illustration, simple solid shapes, no shadows or gradients, friendly palette
+corporate-memphis|flat big-tech marketing illustration, simplified bendy shapes, small heads and large limbs, a few bright flat colors
+memphis-design|1980s Memphis design, squiggles, dots, zigzags, clashing pastel and primary colors, black and white patterns
+line-art|single weight clean line art, black outlines on white, no fill or shading
+continuous-line|one continuous unbroken line drawing on white
+silhouette|silhouette art, pure dark shapes against a layered glowing sunset
+paper-cut|layered paper cut light box, many layers of paper with light glowing between them
+comic-book|American superhero comic book panel, dynamic black inks, halftone color, no speech bubbles
+manga|black and white Japanese manga panel, screentone, speed lines, sharp ink lines, no words
+ligne-claire|ligne claire European comic art, even thin outlines, flat colors, realistic backgrounds, no hatching
+rubber-hose|1930s black and white rubber hose cartoon, bendy noodle limbs, pie-cut eyes, film grain
+saturday-cartoon|1990s television cartoon, thick outlines, exaggerated shapes, flat bright colors
+storybook|classic children's storybook illustration, soft ink lines and gentle watercolor
+chibi|chibi style, very cute with oversized head and tiny body, big eyes, soft pastel shading
+kawaii|kawaii style, cute smiling faces on every object, pastel colors, rounded shapes
+blueprint|technical blueprint, thin white lines on blue paper with construction and dimension lines, no text
+infrared|false color infrared photograph, pink and white foliage, dark sky
+cyanotype|cyanotype print, only Prussian blue and white, brushed paper edges
+daguerreotype|daguerreotype photograph of the 1840s, silvery, scratched and tarnished plate
+sepia|old sepia toned photograph around 1900, faded with worn paper
+polaroid|instant film photograph of the 1970s, faded warm colors, soft focus, white instant photo frame
+film-noir|1940s film noir still, black and white, hard low-key light, long shadows, fog
+technicolor|1950s three-strip color film still, extremely saturated reds, greens and blues
+synthwave|synthwave art, neon pink and cyan grid floor, large striped setting sun, dark purple sky, 1980s chrome
+vaporwave|vaporwave collage, pastel pink and teal, marble bust, checkerboard floor, early computer graphics, glitch
+cyberpunk|cyberpunk, night, rain, dense neon signs without readable text, high technology and decay
+steampunk|steampunk, brass gears, pipes, rivets, steam engines, Victorian details
+solarpunk|solarpunk, lush plants growing over elegant buildings, solar panels, wind turbines, bright hopeful light
+dieselpunk|dieselpunk, 1930s heavy riveted steel machines, smoke, muted oily colors
+dark-fantasy|dark fantasy game art, ruined gothic scenery, fog, muted colors, menacing mood
+high-fantasy|high fantasy art, glowing magic, floating islands, noble and colorful
+gothic|gothic style, pointed arches, moonlight, deep purple and black, ornate stone
+cottagecore|cottagecore, cozy flowers, warm soft light, gingham, garden, nostalgic country life
+dark-academia|dark academia mood, brown tweed, old books, candlelight, autumn, oil lamp warmth
+y2k|Y2K aesthetic around 2000, shiny chrome blobs, icy blue, translucent plastic, bubbly shapes
+frutiger-aero|Frutiger Aero aesthetic of the mid 2000s, glossy glass bubbles, water drops, bright green grass, blue sky, lens flare
+retrofuturism|retrofuturism, 1950s vision of the future, chrome rockets, domes, atomic age shapes
+psychedelic|1960s psychedelic poster, melting swirling shapes, vibrating rainbow colors
+grunge|1990s grunge design, dirty torn paper, scratches, distressed textures, dark muted colors
+collage|cut paper collage of magazine scraps with torn edges
+double-exposure|double exposure photograph, forest and mountains visible inside the outline of the fox
+origami|everything folded from single sheets of origami paper, crisp creases
+glass-render|3D render where every object is made of clear and frosted colored glass
+clay-render|clay render, whole 3D scene in one matte light grey material with soft studio light, no textures
+inflated-3d|puffy inflated 3D render, everything like shiny soft balloons in candy colors
+tilt-shift|tilt-shift miniature photograph, very shallow focus band, looks like a tiny toy model, seen from above
+airbrush|1980s airbrush illustration, ultra smooth gradients, chrome shine, soft glow
+graffiti|graffiti street mural spray painted on a brick wall, drips, bold outlines, no letters
+chalkboard|chalk drawing on a dark green chalkboard, dusty strokes
+embroidery|embroidered on linen cloth, visible satin stitches and thread
+pixel-hd2d|2D pixel art characters inside a 3D diorama world with bloom, tilt-shift blur and particles, like an HD-2D role playing game
+pixel-art|detailed 16-bit pixel art
+low-poly|low poly 3D, flat shaded triangles
+ukiyo-e|Edo period Japanese ukiyo-e woodblock print
+art-nouveau|Art Nouveau poster, flowing lines and muted gold

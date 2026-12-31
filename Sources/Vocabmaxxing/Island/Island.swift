@@ -16,9 +16,9 @@ final class Island {
         return NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) } ?? NSScreen.main
     }
 
-    func show(_ word: Word, topic: String, for seconds: Double) {
+    func show(_ word: Word, topic: String, picture: Extras.Picture?, seen: SeenButton, for seconds: Double) {
         guard !isInUse, let screen else { return }
-        let next = IslandView(word: word, topic: topic, screen: screen)
+        let next = IslandView(word: word, topic: topic, picture: picture, seen: seen, screen: screen)
         next.onHover = { [weak self] inside in
             self?.timer?.invalidate()
             if !inside { self?.closeLater(1.5) }
@@ -37,7 +37,7 @@ final class Island {
         }
         self.onClosed = onClosed
         isInUse = true
-        let window = present(IslandView(content, room: 480, screen: screen), on: screen)
+        let window = present(IslandView(content, room: SearchView.tallest + 100, screen: screen), on: screen)
         window.takesKeys = true
         window.makeKeyAndOrderFront(nil)
         window.makeFirstResponder(content.firstKeyView)

@@ -1,0 +1,124 @@
+cel shading | cel-shading | before
+anime | anime | before
+hand-painted textures | hand-painted | before
+voxel art | voxel-art | before
+isometric art | isometric | before
+isometric illustration | isometric | before
+isometric view | isometric | before
+8-bit style | 8-bit | before
+1-bit style | 1-bit | before
+PS1 style | ps1-graphics | before
+claymation look | claymation | before
+claymation | claymation | before
+papercraft style | papercraft | before
+toy brick style | plastic-bricks | before
+watercolor | watercolor | before
+oil painting | oil-painting | before
+gouache | gouache | before
+impasto | impasto | before
+ink wash painting | ink-wash | before
+pencil sketch | pencil-sketch | before
+charcoal drawing | charcoal | before
+soft pastel | pastel | before
+colored pencil | colored-pencil | before
+pen and ink | pen-and-ink | before
+cross-hatching | pen-and-ink | before
+engraving | engraving | before
+woodcut | woodcut | before
+linocut | linocut | before
+risograph | risograph | before
+screen printing | screen-printing | before
+stained glass style | stained-glass | before
+mosaic | mosaic | before
+fresco | fresco | before
+illuminated manuscript style | illuminated-manuscript | before
+medieval tapestry style | tapestry | before
+Impressionism | impressionism | before
+Post-Impressionism | post-impressionism | before
+Pointillism | pointillism | before
+Expressionism | expressionism | before
+German Expressionism | expressionism | before
+Fauvism | fauvism | before
+Cubism | cubism | before
+Analytic Cubism | cubism | before
+Surrealism | surrealism | before
+Futurism | futurism | before
+Art Deco | art-deco | before
+Bauhaus | bauhaus | before
+De Stijl | de-stijl | before
+Constructivism | constructivism | before
+Suprematism | suprematism | before
+Pop art | pop-art | before
+Op art | op-art | before
+Minimalism | minimalism | before
+Romanticism | romanticism | before
+Baroque | baroque | before
+chiaroscuro | chiaroscuro | before
+chiaroscuro painting | chiaroscuro | before
+Rococo | rococo | before
+Renaissance art | renaissance | before
+Byzantine art | byzantine | before
+ancient Egyptian art | ancient-egyptian | before
+Greek vase painting | greek-vase | before
+cave painting | cave-painting | before
+flat illustration | flat-design | before
+corporate Memphis | corporate-memphis | before
+Memphis design | memphis-design | before
+line art | line-art | before
+continuous line drawing | continuous-line | before
+silhouette style | silhouette | before
+paper cutout style | paper-cut | before
+comic book style | comic-book | before
+manga | manga | before
+ligne claire | ligne-claire | before
+rubber hose style | rubber-hose | before
+Saturday morning cartoon style | saturday-cartoon | before
+storybook illustration | storybook | before
+chibi | chibi | before
+kawaii | kawaii | before
+blueprint style | blueprint | before
+infrared photography | infrared | before
+cyanotype | cyanotype | before
+daguerreotype | daguerreotype | before
+sepia look | sepia | before
+Polaroid | polaroid | before
+polaroid frame | polaroid | before
+film noir look | film-noir | before
+Technicolor look | technicolor | before
+synthwave | synthwave | before
+vaporwave | vaporwave | before
+cyberpunk | cyberpunk | before
+steampunk | steampunk | before
+solarpunk | solarpunk | before
+dieselpunk | dieselpunk | before
+dark fantasy style | dark-fantasy | before
+dark fantasy | dark-fantasy | before
+high fantasy style | high-fantasy | before
+high fantasy | high-fantasy | before
+gothic aesthetic | gothic | before
+cottagecore | cottagecore | before
+dark academia | dark-academia | before
+Y2K aesthetic | y2k | before
+Frutiger Aero | frutiger-aero | before
+retro-futurism | retrofuturism | before
+psychedelic art | psychedelic | before
+grunge aesthetic | grunge | before
+grunge design | grunge | before
+collage | collage | before
+double exposure | double-exposure | before
+origami | origami | before
+glass render | glass-render | before
+clay render | clay-render | before
+inflated 3D | inflated-3d | before
+tilt-shift look | tilt-shift | before
+airbrush art | airbrush | before
+Graffiti | graffiti | before
+chalkboard style | chalkboard | before
+embroidery | embroidery | before
+HD-2D | pixel-hd2d | before
+low poly | low-poly | before
+ukiyo-e | ukiyo-e | before
+pixel art | pixel-art | before
+16-bit style | pixel-art | before
+Art Nouveau | art-nouveau | before
+stippling | stippling | before

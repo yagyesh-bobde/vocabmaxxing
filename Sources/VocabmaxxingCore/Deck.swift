@@ -5,15 +5,21 @@ public struct Deck: Equatable {
     public struct Card: Equatable {
         public let id: String
         public let important: Bool
+        public let pictured: Bool
 
-        public init(id: String, important: Bool) {
+        public init(id: String, important: Bool, pictured: Bool = false) {
             self.id = id
             self.important = important
+            self.pictured = pictured
         }
     }
 
     public static let repeats = 2
     static let history = 200
+    /// One in three words has a picture, for as long as there are any left in the round.
+    static let pictureEvery = 3
+    /// With more new words than this, the rest of the deck is planned again instead of mixing them in.
+    static let many = 100
 
     /// Card ids: what was shown, the current one, and what comes next.
     public private(set) var order: [String]
@@ -50,10 +56,12 @@ public struct Deck: Equatable {
     }
 
     /// Call after words were added, removed or switched on and off. Keeps the current word when it still exists.
-    public mutating func sync(_ cards: [Card]) {
+    /// `resting` words don't come again, but the ones already shown stay, so you can go back to them.
+    public mutating func sync(_ cards: [Card], resting: Set<String> = []) {
         let valid = Set(cards.map(\.id))
-        let shown = order.prefix(position).filter(valid.contains)
-        order = shown + order.dropFirst(position).filter(valid.contains)
+        let shown = order.prefix(position).filter { valid.contains($0) || resting.contains($0) }
+        let now = current.flatMap { valid.contains($0) || resting.contains($0) ? [$0] : nil } ?? []
+        order = shown + now + order.dropFirst(position + 1).filter(valid.contains)
         position = shown.count
         guard position < order.count else {
             order += Self.deal(cards, after: order)
@@ -62,9 +70,13 @@ public struct Deck: Equatable {
         }
         // Mix new words into what is still to come.
         let known = Set(order)
-        for card in cards where !known.contains(card.id) {
-            order.insert(card.id, at: Int.random(in: (position + 1)...order.count))
+        let new = cards.filter { !known.contains($0.id) }
+        if new.count > Self.many {
+            forgetUpcoming()
+            order += Self.deal(cards, after: order)
+            return
         }
+        for card in new { order.insert(card.id, at: Int.random(in: (position + 1)...order.count)) }
     }
 
     /// `shown` is every word so far, the latest one last.
@@ -74,30 +86,38 @@ public struct Deck: Equatable {
         // The words that were not shown for the longest time go into the first round.
         let others = cards.filter { !$0.important }.map(\.id).shuffled()
             .sorted { (lastShown[$0] ?? -1) < (lastShown[$1] ?? -1) }
-        guard !important.isEmpty else { return round(others, after: shown) }
+        let pictured = Set(cards.filter(\.pictured).map(\.id))
+        guard !important.isEmpty else { return round(others, after: shown, pictured) }
         let half = others.count / 2
-        let first = round(important + others[..<half], after: shown)
-        return first + round(important + others[half...], after: shown + first)
+        let first = round(important + others[..<half], after: shown, pictured)
+        return first + round(important + others[half...], after: shown + first, pictured)
     }
 
     /// Mixes the words, but holds back the ones shown a short time ago.
-    private static func round(_ ids: [String], after shown: [String]) -> [String] {
+    private static func round(_ ids: [String], after shown: [String], _ pictured: Set<String>) -> [String] {
         let rest = ids.count / 2
         let lastShown = positions(in: shown)
         func readyAt(_ id: String) -> Int { lastShown[id].map { $0 + rest + 1 } ?? 0 }
 
-        var ready = ids.filter { readyAt($0) <= shown.count }
+        var plain: [String] = [], pictures: [String] = []
+        func add(_ id: String) { if pictured.contains(id) { pictures.append(id) } else { plain.append(id) } }
+        ids.filter { readyAt($0) <= shown.count }.forEach(add)
         var resting = ids.filter { readyAt($0) > shown.count }.sorted { readyAt($0) > readyAt($1) }
         var result: [String] = []
         while result.count < ids.count {
-            while let next = resting.last, ready.isEmpty || readyAt(next) <= shown.count + result.count {
-                ready.append(next)
+            while let next = resting.last, plain.isEmpty && pictures.isEmpty || readyAt(next) <= shown.count + result.count {
+                add(next)
                 resting.removeLast()
             }
-            ready.swapAt(Int.random(in: 0..<ready.count), ready.count - 1)
-            result.append(ready.removeLast())
+            let picture = plain.isEmpty || !pictures.isEmpty && result.count % pictureEvery == 0
+            result.append(picture ? takeRandom(&pictures) : takeRandom(&plain))
         }
         return result
+    }
+
+    private static func takeRandom(_ ids: inout [String]) -> String {
+        ids.swapAt(Int.random(in: 0..<ids.count), ids.count - 1)
+        return ids.removeLast()
     }
 
     private static func positions(in shown: [String]) -> [String: Int] {

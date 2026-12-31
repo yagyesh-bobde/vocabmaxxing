@@ -1,0 +1,155 @@
+how does the bot remember where it got to yesterday	progress file
+why cant my game peek at files saved by another game	app sandbox
+playing the notes of a chord one at a time on guitar	arpeggio
+how do fancy glossy mags decide where photos and words go	editorial layout
+my baby looks at me before deciding whether to cry	social referencing
+what are those endless grassy plains in the middle of america	prairie
+word for a ridiculously huge city with tens of millions living there	megacity
+wedding invites where you can feel the letters sunk into the card	letterpress
+trying an android game without actually downloading the whole thing	instant app
+my company and a rival are becoming one business	merger
+we cant measure happiness so we count something else instead	proxy metric
+drawing with boxes and arrows showing what happens if yes or no	flowchart
+fancy way to say the difference is too tiny to care	negligible
+those cool screen printed band posters sold at shows	gig poster style
+ai that just draws a line between cats and dogs	linear classifier
+i run because i love it not because anyone makes me	autonomous motivation
+big are you sure page before deleting my whole account	confirmation screen
+my friend keeps sneakily getting people to do what they want	manipulate
+phone got hacked even though i never clicked anything	zero click exploit
+photo trick that makes a real city look like toy models	tilt-shift look
+ocean depth where its almost dark but not totally black	twilight zone
+the little circles animators drag to pose a characters arm	rig control
+little bright bits flying off when the sword hits the shield	sparks effect
+write swift and kotlin bits for my app without tons of boilerplate	Expo Modules API
+sql check just to see if any matching row is there	EXISTS
+compiler step that catches using a variable nobody ever declared	semantic analysis
+stuff on watch hands that soaks up light and shines at night	phosphorescent paint
+tap this to jump the map back to my location	recentre button
+old android way of building screens before compose came along	XML layout
+paying for our tool based on how many people use it	per-seat pricing
+something hidden you guess at from the things you can see	latent variable
+weird curly fancy fonts only good for a big headline	decorative typeface
+tired of manually uploading my app to both stores every release	Fastlane
+two suns going around each other in my story	binary star
+button wobbles like jelly and springs back when pressed	elastic effect
+my web page looks awful on paper how do i fix it	print stylesheet
+how should moving underwater feel different from running on land	swim controls
+arranging three things in a photo like corners of a pyramid	triangle composition
+the big file with all my app code that gets shipped	JavaScript bundle
+running an arm program on my intel laptop super slowly	emulation
+a doc we never finish and keep editing as stuff changes	living document
+leopard spots or zebra stripes on a dress is called what	animal print
+if rain means wet and it rained then its wet	modus ponens
+cheap man made shirt material that never seems to wrinkle	polyester
+the built in software inside my router that gets updated	firmware
+leave extra space so the spiral holes dont eat my text	coil-bound margin
+css to style every paragraph that comes after a heading beside it	sibling combinator
+does this fact even matter to what were arguing about	relevance
+number i need to kill a frozen program in terminal	process ID
+when my spam filter flags stuff how often is it right	precision
+stabbing a doll to hurt someone what kind of magic is that	sympathetic magic
+should i test exactly eighteen if adults only can sign up	boundary value
+planning board without dates just soon and someday columns	now-next-later roadmap
+screen during signup asking me to add my coworkers	invite teammates step
+quick memory saving way to check if a username is maybe taken	bloom filter
+ancient books with actual pages instead of rolled up paper	codex
+old art where thousands of little pins make a shadowy picture	pinscreen animation
+shallow underwater ledge around countries before the deep drop	continental shelf
+saving my sql query so it rebuilds a table in the warehouse	dbt model
+two variables share memory until i edit one of them	copy on write
+database keeps saving every change so i only lose seconds	continuous backup
+sql column type for names with a character limit	VARCHAR
+gap smaller than a normal space between number and unit	thin space
+green tick or red cross next to my pull request	status check
+the list of everything students are supposed to learn this year	curriculum
+what the director yells to start and stop filming	action and cut
+page full of toggles and arrows grouped under little headings	settings list
+far away stuff flickers in my 3d game because of depth	reversed z-buffer
+each firework bit should leave its own little trail of particles	sub-emitter
+app keeps logging me out after a while	session expiry
+circle smoothly turns into a square to lead into the next slide	shape morph transition
+android library to call my backend by writing an interface	Retrofit
+game where my squad takes turns moving on squares and levels up	tactical RPG
+how to make bubbling molten rock that oozes in my game	lava shader
+websites know its me even after i clear my cookies	device fingerprinting
+checking our sales spreadsheet matches what landed in the bank	payment reconciliation
+pretty light blue green color like tropical sea water	aquamarine
+mac window where you pull the icon into the folder	drag to install
+giant elevator cable going from earth all the way to space	space elevator
+judges shouldnt know which model wrote which answer	blind evaluation
+same webhook arrived twice and customer got charged twice	message deduplication
+the drum that makes that sharp crack on the backbeat	snare drum
+why does adding white to blue light make it look purplish	Abney effect
+regex brackets where any one of these letters will do	character class
+squiggly line on top of the n in spanish	tilde
+argument makes sense and the facts it starts from are true	soundness
+my app freezes taps because my react code is busy calculating	JavaScript thread
+risk that one company tanks which owning many stocks fixes	unsystematic risk
+tops with holes cut out so your shoulders show	cold shoulder
+deciding how often players get coins and how big	payout schedule
+kid copies what their sister did after seeing them get praised	observational learning
+old squiggly chinese letters on those red name stamps	seal script
+those really long expensive movies about ancient wars and emperors	historical epic
+can i just show the ai a photo of the vibe	reference image
+movie character says i am so sad right now sounds fake	on-the-nose dialogue
+passing a function to a component so it decides what to show	render prop
+top with a little flouncy skirt bit at the waist	peplum top
+tiny tough camera i can strap to my bike helmet	action camera
+underwater mountain range where the sea floor is splitting apart	mid-ocean ridge
+deleting user data in backups by just throwing away its key	crypto-shredding
+someone who never backs down or stops supporting you	unwavering
+number in the corner showing how many bullets i have left	ammo counter
+the big map you walk across between towns and dungeons	overworld
+huge dry treeless grassland across russia and mongolia	steppe
+get people following my stuff before i have anything to sell	build an audience
+japanese bands with huge spiky hair and dramatic makeup	visual kei
+big zooming animations make some of my users feel queasy	vestibular trigger
+have a smart model plan and a cheaper one do the work	planner-executor split
+if the security check crashes everyone just gets in	fail open
+getting clean text out of a pile of scanned pdfs	document parsing
+keeping the best teams from meeting in the first round	seeding
+that brownish tint old photos have	sepia
+jeans with a bit of room but not huge and floppy	relaxed fit
+little photo booklet showing off a clothing brands new season	lookbook
+irish and scottish tunes with fiddles and tin whistles	Celtic music
+the triangle showing what the guard can see in stealth games	vision cone
+let people know how far along their upload is	progress feedback
+i found a bug in their site who do i tell first	responsible disclosure
+soft and light like a baby chick	fluffy
+games where you build a base and army with no turns	real time strategy
+the boxes sitting right inside my flexbox container	flex item
+netflix suggests stuff because people like me watched it	collaborative filtering
+super cute japanese style with round faces and big eyes	kawaii
+swipe halfway back to peek then change my mind	interactive transition
+button on my site that opens the phones own send menu	Web Share API
+cards you can flick and they keep sliding like they have weight	kinetic interaction
+books with little folded bundles stitched with thread not just glued	section sewn binding
+no more merging this week until the release goes out	code freeze
+little popup at the bottom saying deleted with an undo	snackbar
+prices rising fast while the economy is stuck and jobs vanish	stagflation
+the name value pairs inside a javascript object	property
+generic that falls back to string if i dont say	default type parameter
+what is the T inside the angle brackets	type parameter
+can my phone app components also run in the browser	React Native Web
+player always has a short mission and a long one going	overlapping goals
+profit before interest taxes and wear on equipment are taken out	EBITDA
+experts forget what its like to be a beginner	curse of knowledge
+copy the left hand pose over to the right hand	pose mirroring
+this font makes capital i and lowercase l look identical	legibility
+screen showing every region so you can pick where to travel	world map screen
+something to run steps in order and retry when one breaks	task orchestration
+one red dot among blue ones jumps out instantly	pop-out effect
+what beat goes one two three one two three	waltz time
+plugged in a new drive on linux how do i see files	disk mounting
+make my game look like that old green handheld screen	Game Boy palette
+how much do we spend on ads to get one buyer	customer acquisition cost
+site should still work without javascript but be nicer with it	progressive enhancement
+grid of little squares you click to make a drum beat	step sequencer
+two players on one tv each with their own half	split screen rendering
+pile of labelled examples to teach my model with	dataset
+cheap way to smudge the background behind a game menu	Kawase blur
+are people actually using our app a lot or just opening it	engagement
+what happens when i hit send on a contact page	form submission
+that song grew on me just because i kept hearing it	mere exposure effect
+my search returns junk and also misses stuff how to score	precision and recall
